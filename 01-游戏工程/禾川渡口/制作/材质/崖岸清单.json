@@ -1,0 +1,141 @@
+{
+  "mountainside": {
+    "文件": {
+      "mountainside.gltf": {
+        "size": 2776,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/mountainside/mountainside_1k.gltf",
+        "md5": "3f809d8a668166c764f665dabe25af12"
+      },
+      "mountainside.bin": {
+        "size": 4409280,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mountainside/mountainside.bin",
+        "md5": "a4ac37444e3313bd9f9ff459eb71418d"
+      },
+      "ScarpA.jpg": {
+        "size": 791031,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mountainside/mountainside_arm_1k.jpg",
+        "md5": "543f19bc3f3cd4f7b08dddedd1824cec"
+      },
+      "Scarp.jpg": {
+        "size": 942046,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mountainside/mountainside_diff_1k.jpg",
+        "md5": "ab12251ec12488e2a0cf2a213d52bd7d"
+      },
+      "ScarpN.jpg": {
+        "size": 1240239,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mountainside/mountainside_nor_gl_1k.jpg",
+        "md5": "95e78f9ae70da41e11ebe1489468e11d"
+      }
+    },
+    "原页": "https://polyhaven.com/a/mountainside",
+    "来源": "Poly Haven · CC0"
+  },
+  "rock_face_01": {
+    "文件": {
+      "rock_face_01.gltf": {
+        "size": 2793,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_face_01/rock_face_01_1k.gltf",
+        "md5": "b4855bc7e841a17a94332561a9b301c0"
+      },
+      "rock_face_01.bin": {
+        "size": 476436,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_face_01/rock_face_01.bin",
+        "md5": "06caed23e725af568b64f8cbee210c1c"
+      },
+      "ShelfA.jpg": {
+        "size": 693610,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_arm_1k.jpg",
+        "md5": "5799e7f5546350576b87bf67c34fb49f"
+      },
+      "Shelf.jpg": {
+        "size": 853749,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_diff_1k.jpg",
+        "md5": "98ee9f024a6383d7e6cab44ed41e1f15"
+      },
+      "ShelfN.jpg": {
+        "size": 1023400,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_nor_gl_1k.jpg",
+        "md5": "46e01f5c3b8ac4463aeef2b4c61d1cd4"
+      }
+    },
+    "原页": "https://polyhaven.com/a/rock_face_01",
+    "来源": "Poly Haven · CC0"
+  },
+  "rock_face_02": {
+    "文件": {
+      "rock_face_02.gltf": {
+        "size": 2794,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_face_02/rock_face_02_1k.gltf",
+        "md5": "f4c7eefa474143b14312409cad4fb4b8"
+      },
+      "rock_face_02.bin": {
+        "size": 702068,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_face_02/rock_face_02.bin",
+        "md5": "add01c9b573fdddd688acb6378c78c3b"
+      },
+      "LayerA.jpg": {
+        "size": 820389,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_02/rock_face_02_arm_1k.jpg",
+        "md5": "9e59b31d77e404500effa446e790f8fb"
+      },
+      "Layer.jpg": {
+        "size": 920193,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_02/rock_face_02_diff_1k.jpg",
+        "md5": "8f3731e5c8e4e5c7f5de983353cf3ee3"
+      },
+      "LayerN.jpg": {
+        "size": 1082942,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_02/rock_face_02_nor_gl_1k.jpg",
+        "md5": "af2e17bb469b499dc14765dc13ad30ae"
+      }
+    },
+    "原页": "https://polyhaven.com/a/rock_face_02",
+    "来源": "Poly Haven · CC0"
+  },
+  "pine_roots": {
+    "文件": {
+      "pine_roots.gltf": {
+        "size": 5161,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_roots/pine_roots_1k.gltf",
+        "md5": "d03fc8f8b617a1f82ee91c55ffb8eac7"
+      },
+      "pine_roots.bin": {
+        "size": 3753376,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pine_roots/pine_roots.bin",
+        "md5": "55ca478cc9135baa10be976931ee57a7"
+      },
+      "RootA.jpg": {
+        "size": 883065,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_a_arm_1k.jpg",
+        "md5": "831947b9e8113966e6a3fe1b7d8d8871"
+      },
+      "Root.jpg": {
+        "size": 770614,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_a_diff_1k.jpg",
+        "md5": "141db64c5f7f3ff0b4332e79e3b92e63"
+      },
+      "RootN.jpg": {
+        "size": 1345180,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_a_nor_gl_1k.jpg",
+        "md5": "a1d72f057d2187c1fd5e28e1c2071373"
+      },
+      "RootDarkA.jpg": {
+        "size": 869488,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_b_arm_1k.jpg",
+        "md5": "34af145b82e8ab78b4b5f499d3ca5a00"
+      },
+      "RootDark.jpg": {
+        "size": 751988,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_b_diff_1k.jpg",
+        "md5": "32572ea4ae4ba1a474f2e77763af825a"
+      },
+      "RootDarkN.jpg": {
+        "size": 1324029,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_roots/pine_roots_b_nor_gl_1k.jpg",
+        "md5": "ab9eb3f7e5f91a6cc86a5dbc5bbab364"
+      }
+    },
+    "原页": "https://polyhaven.com/a/pine_roots",
+    "来源": "Poly Haven · CC0"
+  }
+}

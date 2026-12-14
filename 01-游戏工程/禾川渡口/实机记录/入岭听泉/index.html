@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131716">
+<title>入岭听泉 · 第九声影册</title>
+<link rel="icon" href="../../运行版本/Web/Seal.png">
+<link rel="stylesheet" href="镜册.css">
+<script src="镜头表.js" defer></script>
+<script src="取景图数据.js" defer></script>
+<script src="取景图.js" defer></script>
+<script src="镜册.js" defer></script>
+<script src="细看.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="seal" aria-hidden="true">岭</span><h1>入岭听泉</h1><span class="minor">狮驼岭 · 第九声</span></div>
+  <nav aria-label="查看内容">
+    <button data-mode="逐镜" aria-pressed="true">逐镜对照</button>
+    <button data-mode="别景">游山别景</button>
+    <button data-mode="成片">播放全片</button>
+    <button data-mode="沿路">新旧实机</button>
+    <button data-mode="行路">游玩记录</button>
+    <button data-mode="实测">验收记录</button>
+  </nav>
+</header>
+<main>
+<section id="gallery" aria-label="画面">
+  <div id="viewer">
+    <div class="scene">
+      <div id="frame">
+        <video id="movie" preload="metadata" controls playsinline hidden></video>
+        <div id="still">
+          <img id="right" draggable="false" fetchpriority="high" alt="右侧画面">
+          <img id="left" draggable="false" alt="左侧画面">
+          <video id="mirror" preload="metadata" muted playsinline hidden></video>
+          <div class="filmLabels"><span id="leftLabel"></span><span id="rightLabel"></span></div>
+          <div id="divide"><b aria-hidden="true">‹<i></i>›</b></div>
+          <input type="range" min="0" max="100" value="52" step=".1" aria-label="拖动比较两侧画面" id="slider">
+        </div>
+        <span id="seeking" hidden>正在对齐画面</span>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div id="frames" hidden aria-label="逐帧查看">
+        <div class="group">
+          <button id="earlier" type="button" title="逗号键">前一帧</button>
+          <label>第 <input type="number" min="1" value="1" step="1" id="currentFrame" aria-label="跳到帧号"> 帧</label>
+          <button id="later" type="button" title="句号键">后一帧</button>
+          <button id="atMid" type="button" title="跳到逐镜对照中的同一帧">看定格</button>
+        </div>
+        <span id="timeCode">00∶00∶00</span>
+      </div>
+      <div class="controls">
+        <div class="group" id="sources"></div>
+        <div class="group" id="tools">
+          <a id="openLeft" target="_blank" rel="noopener">左图 ↗</a>
+          <a id="openRight" target="_blank" rel="noopener">右图 ↗</a>
+          <button type="button" id="inspect" aria-haspopup="dialog" hidden>看细节</button>
+          <button type="button" id="wide">放大</button>
+        </div>
+      </div>
+    </div>
+    <aside id="details">
+      <div>
+        <div class="headrow"><span id="chapter"></span><span id="number"></span></div>
+        <h2 id="name" aria-live="polite"></h2>
+        <p id="notes"></p>
+      </div>
+      <dl id="facts"></dl>
+      <p id="tip"></p>
+      <a id="study" target="_blank" rel="noopener" hidden></a>
+      <div class="arrows">
+        <button type="button" id="back" aria-label="前一景">←　前一景</button>
+        <button type="button" id="next" aria-label="后一景">后一景　→</button>
+      </div>
+    </aside>
+  </div>
+  <details id="motion" hidden>
+    <summary>查看机位与速度 <span id="traceCaption"></span></summary>
+    <div class="motionGrid">
+      <div id="mapHost"></div>
+      <div id="profile">
+        <div class="overline">
+          <div class="group">
+            <button id="linear" aria-pressed="true">移动</button>
+            <button id="angular" aria-pressed="false">转向</button>
+          </div>
+          <span id="velocity"></span>
+        </div>
+        <div id="speedGraph">
+          <svg viewBox="0 0 500 110" preserveAspectRatio="none" role="img" aria-label="当前镜头速度曲线">
+            <path d="M0 5 H500 M0 55 H500 M0 105 H500" stroke="#5d716b" stroke-width="1" stroke-dasharray="3 7" opacity=".58"/>
+            <polygon id="area" fill="#c8b8881d"/>
+            <polyline id="curve" fill="none" stroke="#dbbd8c" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+            <line id="pointer" y1="0" y2="110" stroke="#eff9df" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <input id="frameSeek" type="range" min="1" max="120" step="1" value="1" aria-label="在此镜头内逐帧查看">
+        </div>
+        <div class="bounds"><span id="boundStart"></span><span id="peak"></span><span id="boundEnd"></span></div>
+        <dl id="eyeInfo">
+          <dt>横、高、深</dt><dd id="position"></dd>
+          <dt>朝向、仰角</dt><dd id="rotation"></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="motionNote">点轨迹或拖动曲线跳帧。俯视图里，玩家路线取道路中线和落脚点，箭头沿镜头朝向。正纵深为 0°，右转为正。速度由相邻帧的位置和视线计算，切镜时从新镜头内取样。</p>
+  </details>
+  <div class="ribbon">
+    <div class="overline"><span id="route">松下石道　／　听泉洞　／　禾川渡口</span><span id="navhint">左右方向键换景</span></div>
+    <div id="strip" aria-label="选择场景"></div>
+  </div>
+</section>
+<section id="record" hidden>
+  <h2>从取景到过桥</h2>
+  <p class="intro">十四个镜头组成一条六十秒的游览路线。游戏里按 V 游山，空格驻足，F 换角度，P 留影。这里保存读片、建模、拍摄和实际跑通游戏的记录。</p>
+  <div class="reports">
+    <article><h3>01　看原片</h3><p>官网预告按每秒 60 帧解码，共 17,148 帧。分段笔记标出视线、动势、光色和空间层次。单眼成片无法给出唯一的摄影机或场景尺寸，参考焦距采用估计范围。</p>
+      <a href="../../../../02-设计资料/镜头研究/index.html" target="_blank">打开本机逐帧研究 ↗</a>
+      <a href="../../../../02-设计资料/镜头研究/分段测量.csv">读片分段表</a>
+      <a href="../../../../02-设计资料/入岭听泉/取景手记.md">取景手记</a>
+      <a href="../../../../02-设计资料/入岭听泉/取景复测.csv">十四镜复测表</a>
+      <a href="并看.html" target="_blank" rel="noopener">并排看定景、离线图和游戏实机 ↗</a>
+      <a href="测量/入岭三景.jpg" target="_blank">三处场景，离线在上，实机在下 ↗</a>
+      <a href="测量/光色复看.jpg" target="_blank">光色前后对照 ↗</a>
+    </article>
+    <article><h3>02　对机位</h3><p>从两份重新打开的场景和运行中的游戏分别记录镜头，逐帧对照位置、光轴和视角。第 720 至 721 帧从暗河进入钟厅，这里保留连续运动。</p>
+      <a href="测量/双端机位.txt" target="_blank">机位复核 ↗</a>
+      <a href="测量/逐帧对机位.csv">逐帧核对表</a>
+      <a href="测量/初稿机位.jpg" target="_blank">查看初稿机位 ↗</a>
+      <a href="测量/接缝复看.jpg" target="_blank">盘根、木板、飞瀑和窗灯 ↗</a>
+      <a href="测量/壶汽复看.jpg" target="_blank">壶嘴热气，左旧右新 ↗</a>
+      <a href="测量/铜门复看.jpg" target="_blank">铜绿与门板，左旧右新 ↗</a>
+      <a href="测量/别景细部复看.jpg" target="_blank">左旧右新看山坡、松枝、铜壶、水轮和桥脚 ↗</a>
+      <a href="测量/游山净空.txt" target="_blank">驻足移机范围 ↗</a>
+      <a href="测量/别景复核.txt" target="_blank">十四处别景复核 ↗</a>
+      <a href="测量/留影机位.csv">游戏留影机位</a>
+    </article>
+    <article><h3>03　查影片</h3><p>实机、别景实机和灰模已可播放。离线片正在逐帧渲染。灰模保留几何形体，省去雾和叶片。离线片展示环境，实机片保留街上的行人。别景实机在每一段里固定机位。彩片共用一次独立混音，游戏里的声音会随位置和操作变化。</p>
+      <a href="测量/灰模验片.txt" target="_blank">灰模验片 ↗</a>
+      <!-- 离线成片验收后列出记录 -->
+      <a href="测量/实机验片.txt" target="_blank">实机验片 ↗</a>
+      <a href="测量/明暗复核.jpg" target="_blank">第 450、451 帧，上为修正前 ↗</a>
+      <a href="测量/实机定格交叉复核.txt" target="_blank">实机的活动区域复核 ↗</a>
+      <a href="测量/别景实机定格交叉复核.txt" target="_blank">固定机位的活动区域复核 ↗</a>
+      <a href="测量/别景实机验片.txt" target="_blank">别景实机验片 ↗</a>
+      <a href="#成片/9/别景实机/889/实机">同一帧对照钟摆和水环</a>
+      <a href="测量/山路动态.txt" target="_blank">山路与亭檐动态 ↗</a>
+      <a href="测量/钟厅动态.txt" target="_blank">钟摆与灯影动态 ↗</a>
+      <a href="测量/河街动态.txt" target="_blank">桥上行人与船灯 ↗</a>
+      <a href="测量/水环复看.jpg" target="_blank">钟声与水环 ↗</a>
+      <a href="测量/水环传播.txt" target="_blank">画面里的波纹有多快 ↗</a>
+      <a href="测量/水环复核.txt" target="_blank">静潭对照和水环半径 ↗</a>
+      <a href="#别景/9/实机/静潭/0">同一帧开关钟声水环</a>
+    </article>
+    <article><h3>04　走完全程</h3><p>从松下沿主路点亮八盏引灯，叩钟后下山。到渡口找阿衡，摇响手铃，让渡船穿过回首桥。另一路可去听瀑台，转身沿栈桥返回。</p>
+      <a href="行路/从山口到渡口.mp4" target="_blank">从山口到渡口 · 含结局 ↗</a>
+      <a href="测量/连续行路.txt" target="_blank">行路影片与章节 ↗</a>
+      <a href="测量/行路逐帧.csv" download>逐帧视点与操作 ↓</a>
+      <a href="测量/过岭实测.txt" target="_blank">剧情与操作 ↗</a>
+      <a href="测量/山口实测.txt" target="_blank">山道与岔路 ↗</a>
+      <a href="测量/渡口实测.txt" target="_blank">河街与渡船 ↗</a>
+      <a href="测量/桌面实走.txt" target="_blank">桌面实走与帧率 ↗</a>
+      <a href="测量/网页复测.txt" target="_blank">网页实走 ↗</a>
+      <a href="测量/停泊间隙.txt" target="_blank">跳板与船舷的距离 ↗</a>
+      <a href="测量/五帧复看.jpg" target="_blank">掠过镜头的五帧 ↗</a>
+      <a href="测量/热气六帧.jpg" target="_blank">壶嘴上方的热气 ↗</a>
+      <a href="测量/水燕复看.jpg" target="_blank">近景翅膀与尾羽 ↗</a>
+      <a href="测量/松亭与盐道.jpg" target="_blank">亭檐、岩壁、松枝与盐道 ↗</a>
+      <a href="测量/瀑潭复看.jpg" target="_blank">瀑底和水波修改前后 ↗</a>
+      <a href="测量/水燕净空.txt" target="_blank">水燕与屋顶的间距 ↗</a>
+      <a href="测量/水碓间隙.txt" target="_blank">水槽落点与叶板间隙 ↗</a>
+    </article>
+    <article><h3>05　试转身</h3><p>对主路和支路检查脚下、头顶和身体两侧的净空。在拐角、洞口与钟台等位置变换方向和远近，再从游戏输出中抽查角色有没有被遮住。</p>
+      <a href="测量/洞内净空.txt" target="_blank">钟台与栈桥 ↗</a>
+      <a href="测量/环顾实测.txt" target="_blank">510 个角度 ↗</a>
+      <a href="测量/转镜抽检.txt" target="_blank">各角度记录 ↗</a>
+      <a href="测量/行走复看.jpg" target="_blank">水雾调整前后 ↗</a>
+      <a href="#沿路/4">同一地点的新旧实机对照</a>
+    </article>
+    <article><h3>06　亲自玩</h3><p>在「运行版本」里双击「启动Mac版.command」或「启动网页版.command」。方向键行走，拖动转身，按 E 循路或互动，按 V 游山，按空格驻足。</p>
+      <a href="../../先读我.md">玩法与按键</a>
+      <a href="测量/触屏移机.jpg" target="_blank">触屏移机示意 ↗</a>
+      <a href="测量/留影实测.txt" target="_blank">实机留影复测 ↗</a>
+      <a href="测量/留影方向.txt" target="_blank">实机留影方向 ↗</a>
+      <a href="测量/山岭帧率.txt" target="_blank">山岭帧率 ↗</a>
+      <a href="测量/渡口帧率.txt" target="_blank">渡口帧率 ↗</a>
+      <a href="验收.md">本轮验收</a>
+    </article>
+  </div>
+</section>
+</main>
+<dialog id="walkView" aria-labelledby="walkTitle">
+  <div class="walkHead">
+    <h2 id="walkTitle">从山口到渡口</h2>
+    <span id="walkInfo"></span>
+    <button id="walkClose" type="button" autofocus>关闭　×</button>
+  </div>
+  <video id="walkMovie" controls playsinline preload="none" aria-label="玩家视角的完整过岭过程"></video>
+  <div id="walkTimeline" aria-label="选择章节"></div>
+  <div class="walkFoot">
+    <div class="walkLights"><span id="walkState">引灯　0 / 8</span><div id="walkTicks" aria-hidden="true"></div></div>
+    <span id="walkAction"></span>
+    <a id="walkSource" target="_blank" rel="noopener">打开原片 ↗</a>
+  </div>
+  <p class="walkCaption">用脚本在游戏里按下五次互动键，上山时快走。保留原游戏的行走、点灯、对话与结局。声音按本次游戏的声音记录重新混合。</p>
+</dialog>
+<dialog id="detailsView" aria-labelledby="detailTitle">
+  <div class="detailHead">
+    <h2 id="detailTitle">看细节</h2>
+    <button type="button" id="detailClose" autofocus>返回全景 <span aria-hidden="true">×</span></button>
+  </div>
+  <div id="detailPair">
+    <figure><canvas id="detailLeft"></canvas><figcaption></figcaption></figure>
+    <figure><canvas id="detailRight"></canvas><figcaption></figcaption></figure>
+  </div>
+  <div class="detailNav">
+    <div id="detailOverview">
+      <canvas id="detailMap" width="480" height="270" aria-label="取样范围，可点按或拖动选区"></canvas>
+      <div id="detailRect"></div>
+    </div>
+    <div class="detailOptions">
+      <div class="group" aria-label="局部放大倍数">
+        <button type="button" data-mag="2">2 倍</button>
+        <button type="button" data-mag="4">4 倍</button>
+        <button type="button" data-mag="8">8 倍</button>
+        <button type="button" id="detailReset">归位</button>
+      </div>
+      <div class="group" id="detailStep" hidden>
+        <button type="button" id="detailPrev">前一帧</button>
+        <span id="detailCount"></span>
+        <button type="button" id="detailNext">后一帧</button>
+      </div>
+      <div id="detailAdvice"></div>
+    </div>
+  </div>
+  <div id="detailState" role="status" hidden></div>
+</dialog>
+<footer><span>第九声　·　影册</span><span id="credit">同机位对照　／　画幅 16∶9</span></footer>
+<noscript>请在浏览器中允许本地脚本，再打开镜册。</noscript>
+</body>
+</html>

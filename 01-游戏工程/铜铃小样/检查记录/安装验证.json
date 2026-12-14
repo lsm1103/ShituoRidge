@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "command": "editors verify",
+  "data": {
+    "version": "6000.7.0f1",
+    "architecture": "arm64",
+    "ok": true,
+    "components": [
+      {
+        "component": "editor",
+        "kind": "editor",
+        "status": "ok",
+        "path": "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/MacOS/Unity"
+      },
+      {
+        "component": "webgl",
+        "kind": "module",
+        "status": "ok",
+        "path": "/Applications/Unity/Hub/Editor/6000.7.0f1/PlaybackEngines/WebGLSupport"
+      },
+      {
+        "component": "documentation",
+        "kind": "module",
+        "status": "ok",
+        "path": "/Applications/Unity/Hub/Editor/6000.7.0f1"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

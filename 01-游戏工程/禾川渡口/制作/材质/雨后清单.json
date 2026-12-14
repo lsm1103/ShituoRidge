@@ -1,0 +1,233 @@
+{
+  "coastal_cliff_02": {
+    "作者": [
+      "Rob Tuytel"
+    ],
+    "来源": "https://polyhaven.com/a/coastal_cliff_02",
+    "文件": {
+      "Rift.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_02/coastal_cliff_02_diff_2k.jpg",
+        "md5": "42b243a7d28f370b4a6ac050ea16d615",
+        "size": 2655313
+      },
+      "RiftN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_02/coastal_cliff_02_nor_gl_2k.jpg",
+        "md5": "fff741bb05b8107d829a10af63096730",
+        "size": 4057806
+      },
+      "RiftA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coastal_cliff_02/coastal_cliff_02_arm_1k.jpg",
+        "md5": "f6fc408070af611ce36d8624952e4ccb",
+        "size": 697369
+      },
+      "coastal_cliff_02.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/coastal_cliff_02/coastal_cliff_02_1k.gltf",
+        "md5": "adb7787407c87cd1bd74c8e005577a7d",
+        "size": 3220
+      },
+      "coastal_cliff_02.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coastal_cliff_02/coastal_cliff_02.bin",
+        "md5": "e6324e54479fd0f9aefe707dfa9e728b",
+        "size": 26773008
+      }
+    }
+  },
+  "rock_moss_set_02": {
+    "作者": [
+      "Kless Gyzen"
+    ],
+    "来源": "https://polyhaven.com/a/rock_moss_set_02",
+    "文件": {
+      "Lichen.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_diff_2k.jpg",
+        "md5": "338ebc76d5472e04b93c603dccc10bdc",
+        "size": 750955
+      },
+      "LichenN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_nor_gl_2k.jpg",
+        "md5": "18014eba605072a91ac27b2ba0ebc77a",
+        "size": 1000512
+      },
+      "LichenA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_02/rock_moss_set_02_arm_1k.jpg",
+        "md5": "2f5d53b678a212950d83f402f89324b5",
+        "size": 171860
+      },
+      "rock_moss_set_02.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_02/rock_moss_set_02_1k.gltf",
+        "md5": "257569e8c064d0cf198ff866446a5f96",
+        "size": 11608
+      },
+      "rock_moss_set_02.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_02/rock_moss_set_02.bin",
+        "md5": "a63878339f14feceab7347cc28110eaa",
+        "size": 1316572
+      }
+    }
+  },
+  "rock_face_04": {
+    "作者": [
+      "Dimitrios Savva"
+    ],
+    "来源": "https://polyhaven.com/a/rock_face_04",
+    "文件": {
+      "Shale.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_04/rock_face_04_diff_2k.jpg",
+        "md5": "f36bdad56238f317d953b7a30047d7d1",
+        "size": 3929674
+      },
+      "ShaleN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_04/rock_face_04_nor_gl_2k.jpg",
+        "md5": "7ad16065485924612421054a1a0422dc",
+        "size": 4439404
+      },
+      "ShaleA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_04/rock_face_04_arm_1k.jpg",
+        "md5": "a4535a77141e048378fa389fba201a0d",
+        "size": 635406
+      }
+    }
+  },
+  "rocks_ground_05": {
+    "作者": [
+      "Rob Tuytel"
+    ],
+    "来源": "https://polyhaven.com/a/rocks_ground_05",
+    "文件": {
+      "Grit.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocks_ground_05/rocks_ground_05_diff_2k.jpg",
+        "md5": "ec040959e4fdf2d45865fed4bafb41d9",
+        "size": 2880723
+      },
+      "GritN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocks_ground_05/rocks_ground_05_nor_gl_2k.jpg",
+        "md5": "c5a2bfda69e384a2bfd4c1dd518a9e13",
+        "size": 5212576
+      },
+      "GritA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_05/rocks_ground_05_arm_1k.jpg",
+        "md5": "dd29d65287bba17ea56fa02ee25c18c9",
+        "size": 235027
+      }
+    }
+  },
+  "mossy_rock": {
+    "作者": [
+      "Rob Tuytel"
+    ],
+    "来源": "https://polyhaven.com/a/mossy_rock",
+    "文件": {
+      "Clubmoss.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg",
+        "md5": "a57fbbf55269eb64f8d40708fe3af26c",
+        "size": 1124438
+      },
+      "ClubmossN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_nor_gl_1k.jpg",
+        "md5": "59370f9b3d068271c2bccfb414dc325b",
+        "size": 995727
+      }
+    }
+  },
+  "kloofendal_overcast_puresky": {
+    "作者": [
+      "Greg Zaal"
+    ],
+    "来源": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+    "文件": {
+      "Front.hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_puresky_2k.hdr",
+        "md5": "26462123fc5ce757a331553d05e4db37",
+        "size": 4335717
+      }
+    }
+  },
+  "knotted_pine_bark": {
+    "作者": [
+      "Dimitrios Savva"
+    ],
+    "来源": "https://polyhaven.com/a/knotted_pine_bark",
+    "文件": {
+      "Pine.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knotted_pine_bark/knotted_pine_bark_diff_1k.jpg",
+        "md5": "17c1ed021dd1363b0dd0f9dbc0655063",
+        "size": 835164
+      },
+      "PineN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knotted_pine_bark/knotted_pine_bark_nor_gl_1k.jpg",
+        "md5": "3ef7e8efda7ff66a50224d9ef0f86649",
+        "size": 1374619
+      }
+    }
+  },
+  "rock_path": {
+    "作者": [
+      "Amal Kumar"
+    ],
+    "来源": "https://polyhaven.com/a/rock_path",
+    "文件": {
+      "Gravel.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_path/rock_path_diff_2k.jpg",
+        "md5": "eb6fa1a36ea1053c9362ba7fe1192dbc",
+        "size": 3647914
+      },
+      "GravelN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_path/rock_path_nor_gl_2k.jpg",
+        "md5": "b106dcf56862c9639f3e86e102de0819",
+        "size": 5380933
+      },
+      "GravelA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_path/rock_path_arm_1k.jpg",
+        "md5": "bf785c25b0fe27c217507a6786f0ca4d",
+        "size": 868852
+      }
+    }
+  },
+  "mossy_stone_wall": {
+    "作者": [
+      "Amal Kumar"
+    ],
+    "来源": "https://polyhaven.com/a/mossy_stone_wall",
+    "文件": {
+      "Mortar.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_stone_wall/mossy_stone_wall_diff_1k.jpg",
+        "md5": "ae70425d2aec4b8f454dc1762c1ec881",
+        "size": 939649
+      },
+      "MortarN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_stone_wall/mossy_stone_wall_nor_gl_1k.jpg",
+        "md5": "e7e6c0318498ddb0bc0ece957ee2d86d",
+        "size": 1282621
+      },
+      "MortarA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_stone_wall/mossy_stone_wall_arm_1k.jpg",
+        "md5": "4a343a3de5134ef04f38dab2495d4e20",
+        "size": 716865
+      }
+    }
+  },
+  "weathered_planks": {
+    "作者": [
+      "Dario Barresi",
+      "Dimitrios Savva"
+    ],
+    "来源": "https://polyhaven.com/a/weathered_planks",
+    "文件": {
+      "Planks.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_diff_1k.jpg",
+        "md5": "5d7c9e7088bfa54490ba03ba15b660d8",
+        "size": 599581
+      },
+      "PlanksN.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+        "md5": "119541f6b143f21f0a6e9774e9208905",
+        "size": 681552
+      },
+      "PlanksA.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_arm_1k.jpg",
+        "md5": "54f44833fd158b22c3419d416debc113",
+        "size": 528272
+      }
+    }
+  }
+}

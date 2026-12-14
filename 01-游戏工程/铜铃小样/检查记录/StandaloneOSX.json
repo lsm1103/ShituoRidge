@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "command": "build",
+  "data": {
+    "target": "StandaloneOSX",
+    "logFile": "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/第九声-五分钟试制/检查记录/StandaloneOSX.log",
+    "version": null,
+    "editorErrors": [],
+    "outputPath": "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/第九声-五分钟试制/运行版本/RidgeBell.app"
+  },
+  "errors": [],
+  "warnings": []
+}

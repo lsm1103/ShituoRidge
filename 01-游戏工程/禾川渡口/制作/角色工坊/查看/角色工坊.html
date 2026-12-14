@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色工坊 · 第九声</title>
+<link rel="stylesheet" href="工坊.css">
+</head><body>
+<header class="bar">
+ <div class="title"><i>九</i><span>狮驼岭<em>第九声</em></span></div>
+ <div id="section">角色工坊</div>
+ <div class="barlinks"><button id="review">动作复核</button><a href="../../../../../02-设计资料/美术与故事/角色卡/角色册.html">原画册 ↗</a></div>
+</header>
+<main>
+ <aside id="roster">
+  <div class="caption"><span>人物名册</span><span id="count"></span></div>
+  <nav class="filters" aria-label="筛选人物"><button class="chosen">全部</button><button>人</button><button>妖</button><button>群演</button></nav>
+  <div id="names"></div>
+ </aside>
+ <section class="stage" aria-label="人物查看">
+  <div class="topline"><h1 id="mobile"></h1><nav id="mode"><button data-m="still" class="chosen">定妆</button><button data-m="live">三维转台</button><button data-m="multi">三视图</button></nav>
+   <button id="toggle" title="放大查看" aria-label="放大查看">⛶</button>
+  </div>
+  <div id="view" class="still">
+   <img id="mainImg" alt="角色定妆图">
+   <div id="triptych"></div>
+   <canvas id="model" aria-label="拖动旋转模型，滚轮放大，按住上档键拖动可平移" tabindex="0"></canvas>
+   <div class="sides" id="corners"><button id="prev" title="上一个角色" aria-label="上一个角色">‹</button><button id="next" title="下一个角色" aria-label="下一个角色">›</button></div>
+   <div id="msg" role="status" hidden></div>
+   <div id="gesture"><button id="less" title="缩小">−</button><button id="restore">复位</button><button id="more" title="放大">＋</button></div>
+   <div class="credit" id="credit"></div>
+  </div>
+  <div id="motion" hidden>
+    <div class="line"><button id="backFrame" aria-label="上一帧" title="上一帧">◃</button><button id="play">播放</button><button id="nextFrame" aria-label="下一帧" title="下一帧">▹</button><input id="time" aria-label="动作进度" type="range" value="1" min="1" max="97"><output id="step">1 / 97</output></div>
+    <div id="clips"></div>
+  </div>
+  <div id="bottom">
+   <div id="shots"></div>
+   <p id="hint"></p>
+  </div>
+ </section>
+ <aside class="file">
+  <div class="filename"><div><span id="serial"></span><h1 id="hero"></h1></div><b id="idtag"></b></div>
+  <div class="bio" id="bio"></div>
+  <h3>衣装</h3><div id="wardrobe"></div>
+  <h3>造型细节</h3><p id="look"></p>
+  <h3>动作与配件</h3><p id="notes"></p>
+  <div class="spec" id="spec"></div>
+  <div class="links"><a id="source">打开模型源文件 <span>↗</span></a><a id="art">查看原画卡 <span>↗</span></a></div>
+ </aside>
+</main>
+<dialog id="zoomed"><button class="x" aria-label="关闭大图">×</button><img id="zoomimg" alt="角色大图"><p></p></dialog>
+<dialog id="check"><button class="x" aria-label="关闭动作复核">×</button><article>
+ <div class="overline">禾川渡口　／　动作复核</div>
+ <h2>看动作中的手、衣袖和膝盖</h2>
+ <div id="cases" role="group" aria-label="切换同帧对照"></div>
+ <figure id="compare">
+  <button id="enlargePair" aria-label="放大修前修后对照"><img id="pair" width="1920" height="904" alt=""></button>
+  <figcaption aria-live="polite"><strong id="pairCount"></strong><span id="pairDetail"></span><button id="openPose">到转台看这一帧 ↗</button></figcaption>
+ </figure>
+ <details class="sample"><summary>对照图和相交帧数怎么读</summary>
+ <p>左右来自两次游戏采样。用同一相机、光线和比例在 Blender 中重现人物网格，保留顶点色，便于看清轮廓。道具沿用现有网格和各自采样的位置，提绳和铃舌只在新采样中单独记录。实机的光线、材质请看下方截图。</p>
+ <p>数字只统计指定两处相交的帧数。船客两版可比的是开头 49 帧，完整新动作另查了 193 帧。图上帧号从 1 开始，文本记录的下标从 0 开始。转台使用制作网格和同一段动作，迈步的帧号接在举铃之后。</p>
+ <div class="reports"><a href="../../../实机记录/角色复核/初版/穿插.txt">修前记录 ↗</a><a href="../../../实机记录/角色复核/新版/穿插.txt">修后记录 ↗</a></div>
+ </details>
+ <h3>游戏近景　／　本机运行截图</h3>
+ <p>点图可放大。各项记录按动作、道具或采样速度单列，同一段表演可能出现多次。</p>
+ <div id="actual"></div>
+ <div id="stats"></div>
+ <p id="extraCheck"></p>
+ <p>从游戏中记录骨骼和手势，复核手和对侧小臂、衣袖、身体、背负物等部位。举铃和步行还会检查铜铃、铃舌、两股棉线，撑篙和核账会检查竹篙、工钱册。肩缝和肘窝等相连部位分开处理。站位检查覆盖渡船、桥、街边和摊位，缺耳由玩家控制，未列入站位统计。</p>
+ <div class="reports">
+ <a href="../../../实机记录/角色复核/新版/穿插.txt">各组动作 ↗</a><a href="../../../实机记录/角色复核/新版/加密采样.txt">过渡慢看 ↗</a>
+ <a href="../../../实机记录/角色复核/新版/挑担与撑伞.txt">扁担和伞柄 ↗</a><a href="../校验/手腕动态.txt">手腕与接触距离 ↗</a>
+ <a href="../校验/落座与屈膝.txt">裤面与屈膝 ↗</a><a href="../校验/场景与站位.txt">人物与场景 ↗</a>
+ <a href="../校验/静态落点.txt">脚底和凳面 ↗</a><a href="../../../实机记录/角色复核/实机/运行检查.txt">实机流程 ↗</a>
+ </div>
+ <h3>角色源模型　／　逐套检查</h3>
+ <p id="wardrobeCheck"></p>
+ <p>从每个模型文件读取变形后的网格，按实际时间线检查。换装共用的同一帧按装束分别统计。记录只覆盖这些动作、物件和配对，不包括所有衣料层、玩家随意混合的动作或全部场景碰撞。</p>
+ <div class="reports">
+ <a href="../校验/手臂与衣装.txt">逐套记录 ↗</a><a href="../校验/连续皮肤.txt">手掌与指根 ↗</a><a href="../校验/接物距离.txt">道具握姿 ↗</a>
+ <a href="../校验/裤面复核.txt">全部裤面 ↗</a><a href="../校验/指间.txt">指间检查 ↗</a>
+ </div>
+</article></dialog>
+<script src="名录.js"></script><script src="转台.js"></script><script src="浏览.js"></script>
+</body></html>

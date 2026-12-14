@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "projects create",
+  "data": null,
+  "errors": [
+    {
+      "code": "INTERRUPTED",
+      "message": "已中断。"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,43 @@
+#intro{background:linear-gradient(0deg,#02090dbf,transparent 21%),url(art/night.jpg) 50% center/cover no-repeat,#0e1719;font-family:"Songti SC",STSong,serif;isolation:isolate;justify-content:flex-start}
+#intro button{border:0;background:none}
+.titlebox{width:min(37vw,65vh,680px);margin:0 0 1vh 8vw;text-align:center;color:#fff1ce}
+.titlebox h1{margin:0;mix-blend-mode:screen}
+.titlebox img{display:block;width:100%}
+.subtitle{display:flex;gap:.55em;align-items:center;justify-content:center;font-size:clamp(23px,2.45vw,42px);margin:.5em 0 8vh;color:#eac996;line-height:1;letter-spacing:.48em;text-shadow:0 2px 6px #000}
+.subtitle i{height:1px;background:linear-gradient(90deg,transparent,#bd965b);width:21%}
+.subtitle i:last-child{transform:rotate(180deg)}
+.subtitle b{writing-mode:vertical-rl;font-weight:500;letter-spacing:.05em;font-size:.41em;color:#ffdfb0;padding:.15em;background:#a13420;border:1px solid #d76342;margin-left:-.7em}
+.titlebox nav{display:grid;justify-content:center;gap:1.35vh}
+.titlebox button{position:relative;font-size:clamp(18px,1.45vw,26px);font-weight:600;letter-spacing:.32em;padding:.48em 0 .48em .32em;width:13em;text-shadow:0 2px 5px #000;color:#efe1c7;transition:color .2s,scale .2s}
+.titlebox button:hover{color:white;scale:1.055}
+#intro .brush{background:linear-gradient(90deg,transparent,#9d6a3099 38%,#9d6a3099 62%,transparent);border-block:1px solid;border-image:linear-gradient(90deg,transparent,#d7b16b,transparent) 1;font-size:clamp(21px,1.78vw,32px);color:#ffe1a2}
+.brush:before,.brush:after{content:'◆';position:absolute;font-size:.52em;color:#f2ce8c;left:12%;top:40%}
+.brush:after{left:auto;right:12%}
+.sealmark,#music{position:absolute;bottom:4vh;font-size:15px;letter-spacing:.2em;color:#e7ceac;text-shadow:0 1px 5px #000}
+.sealmark{left:4vw}#music{right:4vw;padding:8px}
+#about,.dialog-inner{color:#f4e4cc;background:linear-gradient(140deg,#172125fb,#0e1112f7);border:1px solid #957346;box-shadow:0 8px 40px #0009}
+#about{width:min(90%,510px);padding:2em;font-size:17px;line-height:1.8}
+#about::backdrop{background:#020506ae}
+#about a{color:#cda572;font-size:14px}
+#about button{width:100%;color:#f2cf97;font-size:20px;margin-top:.7em}
+#ash{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ash i{position:absolute;width:3px;height:3px;background:#ffd297;border-radius:50%;box-shadow:0 0 7px 1px #ff7011;animation:drift 8s infinite linear}
+@keyframes drift{0%{translate:0 0;opacity:0}28%{opacity:.78}100%{translate:22vw -72vh;opacity:0}}
+.dialog button{background:#302b24;border-color:#6d573a}.dialog button:hover{background:#634328}
+#game{font-family:"Songti SC",STSong,serif}
+#hud .mast{display:none}.objectives{top:1.35rem;background:linear-gradient(90deg,#0c141ad9,transparent);left:2vw}.objectives #progress,.objectives small,.bars label,.hudtools button,.desktopkeys{font-size:14px}
+.meter{height:6px}.meter.red i{background:linear-gradient(90deg,#a13421,#fb9268)}
+.hudtools button,#nav,#hint,#toast{background:#0d171bcc;border-color:#99774796}
+#enemyHUD{top:auto;bottom:11%}#toast{top:22%}
+@media(max-aspect-ratio:1/1){
+ #intro{background-position:66% center}
+ #intro:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#02080cd9,transparent 80%),linear-gradient(0deg,#050b10b5,transparent 50%)}
+ .titlebox{width:53vw;margin-left:3.5vw;margin-top:6vh}.subtitle{margin-bottom:6vh}
+}
+@media(max-width:610px){
+ .titlebox{width:64vw;margin-left:2vw}.titlebox button{width:11em}.sealmark,#music{font-size:12px}
+ .objectives{top:3.8rem;max-width:77vw;padding:.22em .5em}.objectives strong{font-size:15px}
+ #enemyHUD{bottom:27%}#toast{top:29%;font-size:14px}
+}
+@media(max-height:510px){.subtitle{margin-bottom:2vh}.titlebox nav{gap:0}.titlebox button{padding-block:.24em}#music,.sealmark{bottom:1vh;font-size:12px}.sealmark{display:none}}
+@media(prefers-reduced-motion:reduce){#ash{display:none}}

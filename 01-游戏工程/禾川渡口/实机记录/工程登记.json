@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "command": "projects add",
+  "data": [
+    {
+      "path": "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/第九声-禾川渡口/Hechuan",
+      "ok": true,
+      "version": "6000.7.0f1"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

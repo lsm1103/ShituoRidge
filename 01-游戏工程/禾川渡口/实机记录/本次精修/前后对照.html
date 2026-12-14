@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禾川渡口 · 两版实机对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#efe5d4;--brass:#d6b580;--muted:#b2b1ac;--thread:#d5b17942}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#101416;color:var(--paper);font-size:15px;letter-spacing:.026em}
+main{width:min(1420px,94vw,calc((100svh - 204px) * var(--picture,1.7778)));min-width:min(94vw,720px);margin:auto;padding:21px 0 30px}
+main.pair-layout{width:min(1610px,94vw,calc((100svh - 215px) * 3.2))}
+header,nav,.caption,.modes,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header{justify-content:space-between;margin-bottom:18px}
+h1{font-size:26px;letter-spacing:.16em;margin:0;font-family:"STKaiti","Kaiti SC",serif}
+header div{display:flex;align-items:center;gap:1.2em}
+small,aside{font-size:13px;color:var(--muted);line-height:1.7}
+a{color:var(--brass);text-decoration:none}
+a:hover{text-decoration:underline}
+header a{font-size:14px;display:inline-flex;align-items:center;gap:8px}
+header a::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid var(--brass);margin-right:-5px}
+button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:4px 0 10px;font:inherit;color:var(--muted);cursor:pointer;letter-spacing:.08em}
+button:hover,button[aria-pressed=true]{color:var(--brass)}
+button[aria-pressed=true]{border-bottom-color:var(--brass)}
+button:focus-visible,a:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
+nav{border-bottom:1px solid var(--thread);margin-bottom:12px;gap:1.8em;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;font-size:14px}
+nav button{flex-shrink:0}
+figure{width:100%;margin:0;display:block;position:relative;aspect-ratio:16/9;background:#161d20;overflow:hidden;user-select:none;isolation:isolate;--cut:30%}
+img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#first{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0;appearance:none;touch-action:pan-y;z-index:2}
+figure input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+figure input::-moz-range-thumb{width:1px;height:100%}
+figure:focus-within{outline:1px solid var(--brass);outline-offset:3px}
+.divider{height:100%;position:absolute;width:1px;background:#ffead1;left:var(--cut);box-shadow:0 0 6px #110b07}
+.divider b{font-size:20px;letter-spacing:4px;padding:0 0 3px 4px;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);display:grid;place-items:center;color:#ffecd1;background:#141916d8;border-radius:50%;border:1px solid #ffeaca;width:39px;height:39px}
+figure output{font-size:13px;letter-spacing:.13em;color:#fff1da;position:absolute;background:#121616d9;padding:4px 10px;bottom:2.7%}
+#left{left:1.7%}#right{right:1.7%}
+figure.single .divider,figure.single input,figure.single output{display:none}
+figure.pair{display:grid;aspect-ratio:auto;grid-template-columns:1fr 1fr;gap:5px;background:transparent}
+figure.pair img{position:static;clip-path:none!important;aspect-ratio:var(--aspect,16/9)}
+figure:not(.pair){aspect-ratio:var(--aspect,16/9)}
+figure.pair #first{order:-1}
+figure.pair .divider,figure.pair input{display:none}
+.caption{justify-content:space-between;gap:10px;margin-top:12px}
+.modes,.actions{gap:1.2em;font-size:13px}
+.modes{padding-top:5px}
+.modes button{padding:2px 0 7px}
+article{margin-top:6px;display:flex;align-items:baseline;gap:1em;line-height:1.76}
+h2{font-size:16px;font-weight:500;white-space:nowrap;color:var(--brass);margin:0}
+p{margin:0}
+aside{margin-top:12px;padding-top:11px;border-top:1px solid var(--thread)}
+@media(max-width:660px){main,main.pair-layout{width:96vw;padding:15px 0}header small{display:none}header{margin:0 2vw 11px}h1{font-size:22px}article{display:block;margin-top:12px}h2{margin-bottom:3px}article,nav,.caption,aside{padding-inline:2vw}nav{gap:1.25em}figure output{font-size:11px}figure.pair{grid-template-columns:1fr}figure.pair output{display:none}.divider b{width:30px;height:30px;font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>禾川渡口</h1><small>第九声　／　两版实机对照</small></div><a href="禾川渡口-实机演示.mp4">看实机短片</a></header>
+<nav aria-label="取景"></nav>
+<figure>
+<img id="current" alt="精修版实机">
+<img id="first" alt="首版实机">
+<output id="left">首版</output><output id="right">精修版</output>
+<div aria-hidden="true" class="divider"><b>‹›</b></div>
+<input type="range" step="1" value="47" min="0" max="100" aria-label="调整左边首版画面的比例">
+</figure>
+<div class="caption">
+<div class="modes" aria-label="查看方式">
+<button data-mode="wipe" aria-pressed="true">拖动分界</button>
+<button data-mode="pair">并排看</button>
+<button data-mode="first">只看首版</button>
+<button data-mode="current">只看精修版</button>
+</div>
+<div class="actions"><a id="previous">首版原图</a><a id="after">精修版原图</a></div>
+</div>
+<article><h2></h2><p aria-live="polite"></p></article>
+<aside>取自 Mac 实机。河水用相同机位对比，其他画面按剧情节点配对。拖动分界，或点选分界后按左右方向键查看。</aside>
+</main>
+<script>
+const shots=[
+ ["01-街口","街口","人和山城","看耳尖到脚底占了多高。新版从人物背后退开，石阶通向回首桥，远处可以看到塔与崖瀑。"],
+ ["26-扶栏看水","河水","近岸水色","拖过右下方的河面，可以看到原来的砖缝消失了。抬头看桥洞，灯影和天光还在。"],
+ ["03-回望","回望","台阶的落差","顺着缺耳背后的台阶往上看。山门遮住街巷的尽头，檐下的摊贩和树影给人提供了高低参照。"],
+ ["04-近渡","沿街","河街的纵深","看两旁店铺的斗拱、窗棂、鱼篓和盐斗。贴着岸走时，可以看见对岸从水面向山上的层层屋顶。"],
+ ["15-账房","盐行","问一声工钱","这是可以绕开的对话。留意账房手边的册子、笔、算盘和茶具。"],
+ ["07-蓝补丁","阿衡","针脚还是这么丑","留意阿衡的眼睛、发际线和搭在蓝补丁上的手。人名缩小，台词放到手的下方。"],
+ ["08-故人","船边","缺耳和阿衡","看缺耳的耳尖和短毛、阿衡的衣领，还有船上的人。桥上用魏碑，迎风的旗字随布面一起弯曲。"],
+ ["10-第九声","摇铃","缺耳举铃","铃从腰际移到手边。船会等你发出这一声，走到栈桥尽头也不会自动离岸。"],
+ ["12-呼喊","过桥","回首桥","船穿过桥孔，视线顺着水路抬高。看桥拱层次、回首桥的匾额和亮水面上的对白。"]
+];
+const el=s=>document.querySelector(s);
+const frame=el("figure"),control=el("input"),nav=el("nav");
+const modes=Array.from(document.querySelectorAll(".modes button"));
+let mode="wipe",previousShot=-1;
+function refresh(){
+ const pct=mode==="first"?100:mode==="current"?0:Number(control.value);
+ el("main").classList.toggle("pair-layout",mode==="pair");
+ frame.className=mode==="pair"?"pair":mode==="wipe"?"":"single";
+ frame.style.setProperty("--cut",pct+"%");
+ el("#left").hidden=pct<18&&mode!=="pair";el("#right").hidden=pct>82&&mode!=="pair";
+ control.setAttribute("aria-valuetext",el("#left").textContent+" "+Math.round(pct)+"%，精修版 "+Math.round(100-pct)+"%");
+ for(const b of modes)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+}
+function select(i){
+ const [file,scene,title,label]=shots[i],water=file.startsWith("26-");
+ if(i!==previousShot)control.value=water?71:47;
+ previousShot=i;
+ el("main").style.setProperty("--picture",water?"1.6":"1.7778");
+ const name=water?"改水前":"首版";
+ frame.style.setProperty("--aspect",water?"16/10":"16/9");
+ el("#left").textContent=name;
+ el("#previous").textContent=name+"原图";
+ el("[data-mode=first]").textContent="只看"+name;
+ control.setAttribute("aria-label","调整左边"+name+"画面的比例");
+ el("#first").src=el("#previous").href=water?"水色/调整前.png":"首版/"+file+".png";
+ el("#current").src=el("#after").href=water?"水色/调整后.png":"横屏/"+file+".png";
+ el("#current").alt="精修版实机 · "+scene;el("#first").alt=name+"实机 · "+scene;
+ el("h2").textContent=title;el("p").textContent=label;refresh();
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+}
+shots.forEach((shot,i)=>{
+ const b=document.createElement("button");
+ b.textContent=shot[1];b.onclick=()=>{select(i);location.hash=shot[0].slice(0,2);};nav.appendChild(b);
+});
+modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==="wipe"&&(control.value<2||control.value>98))control.value=50;refresh()});
+control.oninput=refresh;
+function sceneFromLink(){
+  const scene=location.hash.slice(1);const at=shots.findIndex(x=>x[0].startsWith(scene+"-"));
+  select(Math.max(0,at));
+}
+window.addEventListener("hashchange",sceneFromLink);sceneFromLink();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "command": "build",
+  "data": {
+    "target": "StandaloneOSX",
+    "logFile": "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/第九声-禾川渡口/实机记录/StandaloneOSX.log",
+    "version": null,
+    "editorErrors": [],
+    "outputPath": "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/第九声-禾川渡口/实机记录/候选/Hechuan.app"
+  },
+  "errors": [],
+  "warnings": []
+}

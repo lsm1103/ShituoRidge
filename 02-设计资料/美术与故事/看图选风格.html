@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101614">
+<title>狮驼岭 · 第九声　看图选风格</title>
+<style>
+:root{--cream:#f3eddf;--earth:#b2b9ac;--gold:#e0b983;--rust:#ba432a;--rule:#35413b;--bg:#0d1514;--serif:"Songti SC","STSong","Songti TC",SimSun,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;color:inherit}
+a{color:var(--gold);text-underline-offset:5px;text-decoration:none}
+button{appearance:none;cursor:pointer;padding:0;background:none;border:0}
+button:hover,a:hover{color:#fff7dc}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+img{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+.shell{width:min(96%,1590px);margin:0 auto;padding-inline:clamp(6px,1vw,19px)}
+header{border-bottom:1px solid var(--rule)}
+.top,.brand,.links,.modes,.chan,.line,.pager,.caption,.choice,.artlinks,.boxTitle,.actions,.subtle,.maplinks,.readout{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:80px;gap:14px;flex-wrap:wrap}
+.brand{gap:15px;font:700 24px var(--serif);letter-spacing:.14em;white-space:nowrap}
+.stamp{display:inline-grid;place-items:center;background:#a83824;outline:1px solid #dfa277;outline-offset:-3px;width:30px;height:36px;font:21px var(--serif);letter-spacing:0;color:var(--cream)}
+.brand small{font:16px var(--serif);color:var(--gold);margin-left:-10px;letter-spacing:.23em}
+.modes{gap:28px;font-size:15px;color:var(--earth);align-self:stretch}
+.modes button{position:relative;height:100%;min-height:38px;white-space:nowrap}
+.modes .on{color:var(--gold)}
+.modes .on:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--gold)}
+.links{gap:22px;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.links button{color:var(--cream);border:1px solid #7a6547;padding:9px 13px}
+.links strong{color:var(--gold);font-weight:500;padding-left:2px}
+.line{padding:24px 0 19px;justify-content:space-between;gap:20px}
+h1{font:700 clamp(27px,2.55vw,42px)/1.27 var(--serif);letter-spacing:.05em;margin:0}
+h1 span{font:400 15px/1.3 sans-serif;letter-spacing:.08em;color:var(--gold);margin-right:19px;vertical-align:middle}
+.chan{gap:19px;flex-wrap:wrap}
+.chan button{color:var(--earth);font-size:15px;padding:5px 1px;border-bottom:1px solid transparent}
+.chan button.on{color:var(--gold);border-color:var(--gold)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,22.8%);gap:24px;align-items:start}
+figure{margin:0}
+.stage.full{grid-template-columns:minmax(0,1fr)}
+.stage.full #side{display:none}
+.frame{position:relative;overflow:hidden;width:100%;aspect-ratio:1672/941;background:#050907;isolation:isolate;user-select:none}
+.frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;pointer-events:none}
+.frame .topImage{clip-path:inset(0 calc(100% - var(--part)) 0 0)}
+.frame .splitter{position:absolute;left:var(--part);top:0;bottom:0;border-left:1px solid #f6ebcd;filter:drop-shadow(0 1px 2px #000);transform:translateX(-.5px);pointer-events:none}
+.splitter::after{content:"‹　›";font-family:Georgia,serif;font-size:16px;display:grid;place-items:center;white-space:nowrap;line-height:1;border-radius:40px;background:#171a17d9;width:43px;height:43px;position:absolute;top:50%;transform:translate(-50%,-50%);border:1px solid var(--gold)}
+.splitter+.slide{position:absolute;inset:0;opacity:0;margin:0;height:100%;width:100%;cursor:ew-resize;touch-action:pan-y}
+.frame:focus-within .splitter:after{outline:2px solid var(--gold);outline-offset:2px}
+.imgtag{position:absolute;top:12px;left:12px;background:#07120fe0;color:#f3e7ce;font:17px var(--serif);letter-spacing:.07em;padding:7px 12px;pointer-events:none}
+.imgtag.other{left:auto;right:12px}
+.frame .zoom{position:absolute;bottom:14px;right:14px;font-size:14px;padding:8px 13px;background:#07120fdb;border:1px solid #fff4;backdrop-filter:blur(6px);color:var(--cream)}
+.frame.map .zoom,.frame.hud .zoom{display:none}
+.side{height:100%;display:flex;flex-direction:column;gap:16px;justify-content:start}
+.choice{gap:11px;padding:10px 0;justify-content:space-between}
+.choice div{display:flex;flex-direction:column}
+.thumbName{font:600 19px var(--serif);letter-spacing:.03em}
+.pref,.soft,.pairMode button,.flat{padding:8px 13px;border:1px solid #797359;color:#e5c99b;font-size:14px;white-space:nowrap}
+.pref[aria-pressed=true]{color:#fff2df;background:#713620;border-color:#c87956}
+.switch{display:block;position:relative;width:100%;color:var(--cream);background:#030605}
+.switch img{aspect-ratio:1672/941;object-fit:cover;opacity:.9}
+.switch:hover img,.switch.active img{opacity:1}
+.switch.active{outline:2px solid #dfb177;outline-offset:1px}
+.switch>span{position:absolute;bottom:0;left:0;background:#101413d9;font:17px var(--serif);padding:6px 11px;letter-spacing:.06em}
+.choice small{font-size:13px;color:var(--earth)}
+.side .item{border-bottom:1px solid var(--rule)}
+.pairMode{gap:8px;display:flex;align-items:center;flex-wrap:wrap}
+.pairMode>span{font-size:14px;color:var(--earth);margin:0 8px 0 0}
+.pairMode button{color:var(--earth);border-color:var(--rule);padding:7px 14px}
+.pairMode button.on{background:#e3c397;color:#141f1c;border-color:#e3c397}
+.caption{font:15px sans-serif;gap:20px;justify-content:space-between;margin:17px 0;flex-wrap:wrap}
+.artlinks,.actions{gap:14px;flex-wrap:wrap}
+.artlinks button{color:var(--gold)}
+.artlinks #fullpage{border-left:1px solid var(--rule);padding-left:14px}
+.textBlock{border-top:1px solid var(--rule);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:17px}
+.textBlock h2,dialog h2{margin:0 0 12px;font:700 clamp(22px,1.6vw,29px)/1.28 var(--serif);letter-spacing:.06em}
+.textBlock p{max-width:55em;font-size:16px;line-height:1.85;color:var(--earth);margin:0}
+.textBlock p.question{font:19px/1.5 var(--serif);color:#b8d4c9;margin-top:9px}
+.pager{gap:10px;font-family:var(--serif)}
+.pager button{line-height:1.1;font-size:21px;color:var(--gold);border:1px solid var(--rule);width:39px;height:39px}
+.pager .i{font-size:14px;color:var(--earth);white-space:nowrap}
+.maplinks{flex-wrap:wrap;gap:10px}
+.maplinks button{font-size:15px;color:var(--gold);border-bottom:1px solid #846b4c}
+#mapBelow{display:grid;gap:17px;margin-bottom:30px}
+#mapBelow p{margin:0;color:var(--earth);line-height:1.7}
+.trail{display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch;gap:15px;margin:0 0 20px}
+.trail button{opacity:.75;text-align:left}
+.trail img{aspect-ratio:1672/941;object-fit:cover}
+.trail button.on{opacity:1}
+.trail .on img{outline:2px solid var(--gold);outline-offset:1px}
+.trail span{display:block;margin-top:9px;font:17px var(--serif)}
+.side.note{padding:10px 0 20px;gap:18px;justify-content:flex-start}
+.side.note h2{font:700 26px var(--serif);margin:12px 0}
+.side.note p{color:var(--earth);line-height:1.8;margin:0;font-size:16px}
+.side.note .tag{font-size:14px;color:var(--gold);letter-spacing:.09em}
+.side.note .quote{font:21px/1.7 var(--serif);color:var(--cream)}
+footer{border-top:1px solid var(--rule);padding:20px 0 32px;color:var(--earth);display:flex;align-items:baseline;justify-content:space-between;gap:25px;font-size:14px;line-height:1.7}
+dialog{border:1px solid #65543b;background:var(--bg);color:var(--cream);max-height:90dvh;width:min(660px,94vw);max-width:100%;padding:24px}
+dialog::backdrop{background:#050706dc}
+dialog .boxTitle{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:15px;gap:12px}
+dialog .boxTitle h2{margin:0}
+dialog p{color:var(--earth);line-height:1.8}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-height:44vh;overflow:auto}
+#list .entry{position:relative}
+#list .entry button:first-child{display:block;width:100%;text-align:left}
+#list .entry span{display:block;margin:7px 0 12px;font-size:14px}
+#list .delete{background:#0b100ee0;padding:4px 8px;position:absolute;right:5px;top:6px;font-size:13px}
+textarea{display:block;width:100%;padding:12px;color:var(--cream);background:#080f0d;border:1px solid var(--rule);font-size:15px;line-height:1.5;min-height:68px;font-family:inherit;margin:18px 0;resize:vertical}
+#viewer{inset:0;border:0;margin:auto;width:100vw;max-height:100dvh;height:100dvh;background:#060907;padding:0}
+#viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#viewer .boxTitle{width:min(97%,calc((100dvh - 100px) * 1.776));font-size:16px;padding:6px 0;border:0}
+#viewer .frame{width:min(100vw,calc((100dvh - 96px) * 1.776));max-height:calc(100dvh - 96px)}
+.spot{position:absolute;outline-offset:2px}
+.spot:hover,.spot:focus-visible{background:#ffd2892b;outline:2px solid var(--gold)}
+#mapLinks{gap:16px}
+body:has(dialog[open]){overflow:hidden}
+.toast{font-size:14px;color:var(--earth)}
+@media(min-width:1500px){.stage{grid-template-columns:minmax(0,1fr) 23.9%}}
+@media(max-width:1190px){.top{gap:14px}.modes{gap:17px}.brand{font-size:23px}.stage{gap:19px}.choice small{font-size:12px}.links{gap:12px}.side{gap:8px}.stage:not(.full){grid-template-columns:minmax(0,1fr) minmax(195px,23%)}.choice{padding:7px 0}.choice .pref{padding:6px 10px}}
+@media(max-width:1000px){.top{padding:14px 0 0;gap:2px}.modes{order:4;width:100%;justify-content:space-between;margin-top:9px}.modes button{height:46px}.stage:not(.full){grid-template-columns:minmax(0,1fr);gap:5px}.side{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;order:1}.side.note{display:none}.choice{padding:10px 0}.choice small{font-size:13px}.textBlock{padding:15px 0}.trail{gap:12px}.caption{margin:13px 0}.line{padding:18px 0}.chan{gap:17px}.chan button{font-size:14px}.artlinks #fullpage{border:0;padding-left:0}}
+@media(min-width:1001px){.stage:not(.full).storyMode .textBlock>div:first-child{display:none}.stage:not(.full).storyMode .textBlock{display:flex;justify-content:flex-end}.stage.storyMode{grid-template-columns:minmax(0,1fr) 26%}}
+@media(max-width:710px){.line{display:grid;gap:9px}.line h1{font-size:30px}.chan{gap:clamp(10px,3.8vw,21px);align-items:center}.links{gap:14px}.brand{font-size:21px;gap:9px}.brand small{margin-left:0}.brand .stamp{width:27px;height:31px}.side{gap:10px}.choice{flex-direction:column;align-items:flex-start}.choice button{width:100%}.choice small{display:none}.modes{gap:10px;font-size:14px}.frame .zoom{display:none}.caption{gap:12px;font-size:14px}.pairMode button{font-size:13px;padding:6px 11px}.pairMode span{display:none}.imgtag{font-size:14px;top:7px;left:7px}.imgtag.other{right:7px}.splitter:after{width:37px;height:37px}.textBlock{grid-template-columns:1fr;gap:13px}.pager{justify-content:flex-end}.textBlock p{font-size:15px}.textBlock p.question{font-size:17px}.textBlock h2{margin-bottom:9px}.trail{grid-template-columns:repeat(3,1fr);gap:11px}.trail span{font-size:14px}footer{display:block}footer a{display:inline-block;margin-top:9px}.switch>span{font-size:14px;padding:4px 7px}.actions{gap:9px}#viewer .boxTitle{font-size:14px}}
+@media(max-width:460px){.shell{width:100%;padding-inline:14px}.links{font-size:13px}.brand small{font-size:14px}.links button{padding:8px 9px}.brand{font-size:18px}.links{gap:10px}.modes{font-size:13px;gap:6px}.line h1 span{font-size:13px}.line h1{font-size:27px}.chan{gap:12px}.chan button{font-size:13px}.splitter:after{font-size:14px;width:34px;height:34px}.pairMode{gap:5px}.pairMode button{padding:6px 9px}.switch>span{font-size:13px}.pref,.soft,.flat{padding:6px 9px}.caption{font-size:13px}.artlinks{gap:9px}.brand small{letter-spacing:.05em}.textBlock h2{font-size:21px}}
+@media(max-width:360px){.brand small{display:none}.modes{font-size:12px}.chan{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top shell">
+    <div class="brand"><span class="stamp">夜</span>狮驼岭<small>第九声</small></div>
+    <nav class="modes" id="modes" aria-label="选画分组"></nav>
+    <div class="links"><a href="./狮驼岭·第九声-选画与故事.pdf" target="_blank" rel="noopener">读画册 ↗</a><button id="picked">已选 <strong id="qty">0</strong></button></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="line"><h1 id="name"></h1><div id="topics" class="chan" role="group" aria-label="切换主题"></div></div>
+  <section class="stage" id="stage">
+    <div>
+      <figure><div id="art" class="frame"></div><figcaption class="caption"><div class="pairMode" id="controls"></div><div class="artlinks" id="artlinks"></div></figcaption></figure>
+      <div class="textBlock">
+        <div><h2 id="subtitle"></h2><p id="copy"></p><p class="question" id="quote"></p></div>
+        <div class="pager" id="pager"><button type="button" id="prev" title="上一个主题" aria-label="上一个主题">‹</button><div class="i" id="i"></div><button type="button" id="next" title="下一个主题" aria-label="下一个主题">›</button></div>
+      </div>
+    </div>
+    <aside class="side" id="side" aria-label="原画和解说"></aside>
+  </section>
+  <div class="trail" id="trail"></div>
+  <section id="mapBelow" hidden>
+    <nav id="mapLinks" class="maplinks" aria-label="从地图跳到原画"></nav>
+    <p>必回秦录处，请他到县堰分水。阿蓠能领船去淹村，姜弥能找出往年的真账。两条支线都可在开船前完成。渡口的三个收场见画册第 21 页。</p>
+  </section>
+  <footer><div>本地选图册　·　32 张原画与一幅地图。全为画面预想，玩家视角含模拟界面。<br>可单选整套，也可混选。点击“已选”整理图号。画面细节以选定后的人物设定为准。</div><a href="./狮驼岭·第九声-选画与故事.pdf#page=11" target="_blank" rel="noopener">看现版流程与故事改稿 ↗</a></footer>
+</main>
+<dialog id="drawer" aria-labelledby="dtitle">
+  <div class="boxTitle"><h2 id="dtitle">已选原画</h2><button class="soft" data-close="drawer">关闭</button></div>
+  <p id="intro">选择保留在本机，不会自动发送。下方文字可直接改，复制后发回对话即可。</p>
+  <div id="list"></div>
+  <textarea id="opinion" rows="3" aria-label="选图文字" placeholder="还没有选图"></textarea>
+  <div class="actions"><button class="soft" id="copyBtn">复制选图文字</button><button class="soft" id="alloff">清空选择</button><span class="toast" id="notice" role="status"></span></div>
+</dialog>
+<dialog id="viewer" aria-label="大图对照"><div class="boxTitle"><span id="viewname"></span><div class="actions"><button class="soft" id="vm">上一张</button><button class="soft" id="vp">下一张</button><button class="soft" data-close="viewer">关闭</button></div></div><div id="big" class="frame"></div></dialog>
+<noscript>请打开同一文件夹里的《狮驼岭·第九声》选画与故事画册。</noscript>
+<script>
+const data = {"path":{"甲1":"甲1-初见狮驼岭","甲2":"甲2-脚夫与过秤婆","甲3":"甲3-洞里三层天","甲4":"甲4-禾川夜渡","甲5":"甲5-水碓交锋","甲6":"甲6-座上三魔","乙1":"乙1-初见狮驼岭","乙2":"乙2-脚夫与过秤婆","乙3":"乙3-洞里三层天","乙4":"乙4-禾川夜渡","乙5":"乙5-水碓交锋","乙6":"乙6-座上三魔","丙1":"丙1-初见狮驼岭","丙2":"丙2-脚夫与过秤婆","丙3":"丙3-洞里三层天","丙4":"丙4-禾川夜渡","丙5":"丙5-水碓交锋","丙6":"丙6-座上三魔","镜1":"镜1-第九个人","镜2":"镜2-船回来了","镜3":"镜3-借来的名字","镜4":"镜4-回头找你","镜5":"镜5-楼上的买卖","镜6":"镜6-自己应名","路1":"路1-万妖下岭","路2":"路2-岩檐下的食楼","路3":"路3-二门藏春","路4":"路4-阿蓠的旧河道","路5":"路5-戏台背面","路6":"路6-西去四百里","机1":"机1-雨栈寻人","机2":"机2-水碓守渡","图底":"图底-岭东剖面"},"title":{"甲1":"初见狮驼岭","甲2":"脚夫与过秤婆","甲3":"洞里三层天","甲4":"禾川夜渡","甲5":"水碓交锋","甲6":"座上三魔","乙1":"初见狮驼岭","乙2":"脚夫与过秤婆","乙3":"洞里三层天","乙4":"禾川夜渡","乙5":"水碓交锋","乙6":"座上三魔","丙1":"初见狮驼岭","丙2":"脚夫与过秤婆","丙3":"洞里三层天","丙4":"禾川夜渡","丙5":"水碓交锋","丙6":"座上三魔","镜1":"第九个人","镜2":"船回来了","镜3":"借来的名字","镜4":"回头找你","镜5":"楼上的买卖","镜6":"自己应名","路1":"万妖下岭","路2":"岩檐下的食楼","路3":"二门藏春","路4":"阿蓠的旧河道","路5":"戏台背面","路6":"西去四百里","机1":"雨栈寻人","机2":"水碓守渡","图底":"岭东剖面"},"plates":[{"title":"初见狮驼岭","genre":"环境远景","subtitle":"玩家第一次翻过山口","paragraph":"大山占七成。洞口缩在岩檐下，河湾里那一片浅色屋顶是来处。抬头能看清山路如何攀到洞口。","q":"第一眼能看出哪儿是来路，哪儿是去路吗？","note":"先看山势、路宽和建筑尺度，再挑光色。"},{"title":"脚夫与过秤婆","genre":"角色关系","subtitle":"不穿甲的小妖，替厨房点数的老妖","paragraph":"一个背货，另一个给活人过秤。她低头凑近，像要悄悄问他，许给你的那张户帖，发了没有？","q":"只看剪影，能认出各自靠什么过活吗？","note":"驴妖造型是本轮候选。秃鹳是厨房管事，与金翅大鹏分开。"},{"title":"洞里三层天","genre":"建筑与地势","subtitle":"一条吊索把三种人拴在一起","paragraph":"上层的客人正听戏。中层蒸笼排开，底下是码头和一排没人来取的草鞋。越往下越知道菜从哪儿来。","q":"从宴席往下看，能顺着吊篮找到码头吗？","note":"厨房和水牢属于原创改编。楼依天然岩檐生长，栈道尽量贴岩。"},{"title":"禾川夜渡","genre":"玩家机位","subtitle":"站在桥头，第一次选路","paragraph":"左上是盐号和送货的脚夫，右下是退鞋的船。远处一点火，把县里的热闹和山腹深处接在一起。","q":"关掉路标，最想先跟谁走？","note":"本组用于比较玩家背影、通行宽度和远处地标。机位预想见第 9 页。"},{"title":"水碓交锋","genre":"动作与场地","subtitle":"她在点数，你在等人过闸","paragraph":"木斗碎开，米流暴露斜坡的方向。脚夫贴水滑过，得趁这个空当回头接人。出路在两人中间。","q":"哪一张看得清威胁，也看得清能往哪里躲？","note":"此处让开阔水面、积米、轮架与闸口决定行动。没有平地清场的门槛。"},{"title":"座上三魔","genre":"神怪与尺度","subtitle":"你只比席上的杯子高一点","paragraph":"青狮笑起来，白象还端着那一小口酒。大鹏却停下了。只有他在往桌底下看。","q":"三双眼睛里，哪一双先让你想退回去？","note":"三魔影响整座洞府的动静。脚夫的本事，是趁一群大人物走神时把人带走。"}],"out":{"镜1":{"subhead":"三天前　／　平视，近景","title":"第九声才轮到你摇","story":"你是无籍的驴妖脚夫。秦录说，替他跑十趟差，就把你的名字从牲口册挪进户册。头九趟背盐，最后这趟，坐在码头上数去修堤的人就成。第九个是阿衡。他故意把你缝歪的补丁亮给你看。","quote":"“等我领了头一笔工钱，请你吃点好的。”"},"镜2":{"subhead":"三天后　／　船里望岸上","title":"回来的只有鞋","story":"八声铃已响过，最后一下交给玩家。船过石桥，闷雷接上铃声，镜头跳到三天后同一条空船。船工阿蓠伸手去抓弟弟的鞋。她愣了一下。小满是左撇子，平日打的绳结跟这一双不一样。","quote":"“他脱鞋，从来都不解扣的。”"},"镜3":{"subhead":"入夜　／　反打，接帖","title":"他们头一次拿你当人","story":"你不识几个字，偏偏认得户帖上的人名。阿衡。天亮前，外县来人验工。只要有人在帘内替领工答到按印，整船工钱就算结清。秦录身后挂着三盏灯，第三盏一直没亮。","quote":"“明早叫阿衡，你就应。别让人叫第二声。”"},"甲4":{"subhead":"交还控制　／　玩家背后","title":"向上查盐，向下查船","story":"你可以挤到左边的送货队里，偷听盐商开价。也可以到右边钻过桥洞，查鞋里的红泥。远处的山腰有一点亮。一路上，盐袋往亮处走，空船和穿旧的鞋从那里回来。","quote":"两条路都能上山，先见到的人不同。"},"路1":{"subhead":"笔峰　／　迎着妖群走","title":"整座岭忽然倒着走","story":"众妖听说孙行者来了，撞翻驮车，挤得你贴壁挪。獾差把桥高高吊起。能趁盐车压低桥尾时翻过去，也能舍掉盐包，从下层找路。若肯回头拉起摔倒的黄鼠狼小妖豆豉，他会在食楼给你留个位置。","quote":"“你背得动三层食盒么？跟上。”"},"路2":{"subhead":"岩檐　／　从挑梁下抬头","title":"一桌菜要走多远","story":"上面的人等酒，底下的手不敢松。厨房藏在楼后，横梁直接吃进岩缝。跟着酒坛能上厨廊，随盐袋进货厢能看见码头。混进送菜队，才挨得到三魔席边。记住运酒的吊篮。下回它要用来载人。","quote":"先看哪里有山石托底，才知道楼能建多高。"},"路3":{"subhead":"二层门后　／　沿水找人","title":"隔一堵石壁，忽然鸟鸣","story":"外洞一整面墙挂满了鞋，里面却有一座竹园。白象嫌水浑，侍从把泉引去席前。花根下的水浅了，露出一块带蓝布的破麻片。你钻进贴水的石洞，没听清人声，先听见一声熟悉的咳嗽。","quote":"“回头。”"},"镜4":{"subhead":"水牢　／　木栅两边","title":"他叫你再走一趟","story":"阿衡顶着梁，背后还有八人。闸顶也有三盏灯。“等山下验了工，第三盏灯亮了，才送我们去后厨。”原来他们在等你答到。开栅会把人卷进水碓。你接过阿衡递来的收人联，得先下山让县堰分水。","quote":"“找你。……下次来，得带条大船。”"},"镜5":{"subhead":"洗篓滑道下山　／　从门缝里看","title":"坐在一起的三家人","story":"收人联底下，阿衡的名字盖着秦录儿子的名字。你在末班船上拦住秦录。他领你上了盐号二楼。一船九人换九队盐车过岭。盐商出钱筑堤，县丞拿人销账，过秤婆收走的是整船活人。","quote":"“新堤修好了。陆家的田，一亩也没淹。”"},"路5":{"subhead":"可选回访　／　会馆戏台后","title":"神像肚子里的旧账","story":"听见县丞吩咐烧册，回空粥棚找书吏姜弥。他把你带回会馆，这回往戏台背面走。转一转灯，纸胎里隐约透出指印。他肯揭下原页，只是想先撕掉自己的名字。留下这一页，他也得去作证。","quote":"台前正唱清官断案。满堂喝彩。"},"路4":{"subhead":"可选回访　／　桥下旧河道","title":"新堤淹了谁家的屋顶","story":"把小满在水牢里亲手打的四扣结交给阿蓠。她认得绕反的最后一扣，带你从侧拱驶进淹村。水底的屋脊，是这里的人用一辈子换来的家。盯住水纹和红布，最后从磨坊背面靠船。","quote":"没找到她，也能从退水的货道进去。"},"甲5":{"subhead":"交锋　／　铜牌响，米斗破","title":"要接的是最后一个人","story":"工友一批批下到船里。米斗破裂，木轮卡住，身边的地板开始倾斜。你和她都得重新找落脚点。最后一声交货铃响，过秤婆回头点数。阿衡还在绞盘边。你得回去接他，才算把九个人带出来。","quote":"“八个。……还有一个呢？”"},"镜6":{"subhead":"禾川官渡　／　从等候的人群中看","title":"“阿衡。”　“到！”","story":"这是让失踪者亲自上岸的分支。你站在一旁，头一回听他把自己的名字喊得那么响。有人认脸，有人认鞋。念到去年那一船时，好长时间，没有一个人应。","quote":"“没回来的，鞋能领么？”"},"路6":{"subhead":"后来　／　切到四百里之外","title":"西边还有一座城","story":"这里才是大鹏原住的狮驼国。桥市、货船、饭铺，远看都和人间一样。镜头近了，下棋的、卖菜的、在衙门里当差的，全是妖。再后来，三魔被收走的消息传回禾川。河边那块招工木板还在。","quote":"板上留着什么，要看你在渡口做过什么。"}},"scenes":[["山势","人物","洞府","渡口","交锋","三魔"],["雨栈寻人","水碓守渡"],["上船","空船","接帖","重逢","密约","点名"],["妖群","食楼","竹园","淹村","戏台","妖城"],["岭东剖面"]]}
+
+
+const $=id=>document.getElementById(id)
+const modes=['画风对照','玩家视角','故事分镜','沿途探索','行路图'], styles='甲乙丙', ans=['雨岭写实','丹崖金碧','烟墨志怪'], small=['苔岩、旧麻衣与冷雨','矿物色与剥落的金箔','木刻、留白与朱红']
+const order=['甲','机','镜','路','图'], key='夜渡选图一版'
+const source=(code)=>'原画/'+data.path[code]+'.png'
+const nameOf=code=>code+'　'+data.title[code]
+const sty=(letter)=>ans[styles.indexOf(letter)]
+const tag=(label,attributes='',on=false)=>'<button type="button" '+attributes+' class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+label+'</button>'
+const opts=(arr,attr,sel)=>arr.map((s,i)=>tag(s,'data-'+attr+'="'+i+'"',i===sel)).join('')
+let category=0, n=0, single='甲', duo='', pointer=50, labels=true, pics=[], choices=new Set(),stored=true
+let mapLabels=true,clearUntil=0
+const mapSpots=[[41,870,"禾川渡口","镜2",1],[307,483,"笔峰驮道","路1",1],[682,153,"岩檐食楼","路2",1],[1482,33,"三魔席前","甲6",0],[1232,340,"二门竹园","路3",0],[1467,511,"水牢内栅","镜4",1],[700,548,"洗篓滑道","镜5",0],[59,605,"盐号戏台","路5",1],[452,782,"县堰","路4",0],[852,671,"水碓磨坊","机2",1],[1426,746,"外闸","机2",0],[901,869,"淹村旧河道","路4",0],[218,884,"官渡点名","镜6",1]]
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||'[]')
+ if(Array.isArray(saved))choices=new Set(saved.filter(code=>Object.hasOwn(data.title,code)))
+}catch{stored=false}
+function keep(){
+ try{localStorage.setItem(key,JSON.stringify([...choices]))}catch{stored=false}
+}
+function count(){
+ $('qty').textContent=choices.size
+ document.querySelectorAll('[data-pick]').forEach(el=>{
+   const on=choices.has(el.dataset.pick)
+   el.setAttribute('aria-pressed',String(on))
+   el.textContent=on?'已选 ✓':'留这张'
+ })
+ const suite=$('suite')
+ if(suite){
+   const full=data.plates.every((_,i)=>choices.has(single+(i+1)))
+   suite.textContent=full?'取消整套'+single:'选整套'+single
+ }
+}
+function changePick(code){
+ if(choices.has(code))choices.delete(code);else choices.add(code)
+ keep();count()
+}
+function mark(code){
+ return '<button class="pref" data-pick="'+code+'" aria-label="选择或取消'+nameOf(code)+'">留这张</button>'
+}
+function showChoices(){
+ $('list').innerHTML=[...choices].map(id=>'<div class="entry"><button data-open="'+id+'"><img loading="lazy" src="'+source(id)+'" alt=""><span>'+nameOf(id)+'</span></button><button class="delete" data-drop="'+id+'">移除</button></div>').join('')
+ $('intro').textContent=choices.size?(stored?'选择只保留在本机。':'当前浏览器不允许保存，请在关闭前复制。')+'文字可修改，复制后发回对话即可。':'还没有选择。可以在单张图下留图，或到画风对照里选一整套。'
+ $('opinion').value=choices.size?'我想保留 '+[...choices].join('、')+'。':''
+ $('opinion').hidden=!choices.size
+ $('notice').textContent=''
+ $('copyBtn').hidden=$('alloff').hidden=!choices.size
+ $('alloff').textContent='清空选择'
+ clearUntil=0
+}
+function dest(code){
+ if(!Object.hasOwn(data.path,code))return
+ if(styles.includes(code[0])){category=0;single=code[0];duo=''}
+ else category=order.indexOf(code[0])
+ n=category===4?0:Number(code[1])-1
+}
+function getCodes(){
+ if(!category)return (duo||single).split('').map(s=>s+(n+1))
+ return [category===4?'图底':order[category]+(n+1)]
+}
+function frame(destId,ids){
+ const parent=$(destId), pair=ids.length===2, main=ids[0]
+ const map=category===4,hud=category===1
+ function img(id,above){
+  const path=((map&&mapLabels)||(hud&&labels))?'预览/'+(map?'行路图':id)+'.jpg':source(id)
+  return '<img'+(above?' class="topImage"':'')+' src="'+path+'" alt="'+nameOf(id)+'">'
+ }
+ function note(code,right=false){
+  return '<span class="imgtag'+(right?' other':'')+'">'+code+'　'+sty(code[0])+'</span>'
+ }
+ parent.className='frame'+(map?' map':hud?' hud':'')
+ let html=pair?img(ids[1],false)+img(main,true)+note(main)+note(ids[1],true)+'<div class="splitter"></div><input type="range" class="slide" min="0" max="100" step="0.1" value="'+pointer+'" aria-label="拖动比较左右两张原画">':img(main,false)
+ if(destId==='art'&&!pair)html+='<button class="zoom" data-max>放大看图</button>'
+ if(map&&mapLabels)html+=mapSpots.map(([x,y,name,code,order])=>'<button class="spot" data-open="'+code+'" aria-label="查看'+name+'的分镜" title="查看'+name+'" style="left:'+x/16.72+'%;top:'+y/9.41+'%;width:'+(21+17*name.length+31*order)/12+'%;height:4.44%"></button>').join('')
+ parent.innerHTML=html
+ parent.style.setProperty('--part',pointer+'%')
+ const range=parent.querySelector('.slide')
+ if(range)range.oninput=()=>{pointer=range.value;parent.style.setProperty('--part',pointer+'%')}
+}
+function bigger(){
+ $('viewname').textContent=pics.join('　/　')+'　'+data.title[pics[0]]
+ $('vp').hidden=$('vm').hidden=category===4
+ frame('big',pics)
+ if(!$('viewer').open)$('viewer').showModal()
+}
+function draw(){
+ const comparison=category===0,map=category===4,hud=category===1,story=[2,3].includes(category)
+ const t=data.scenes[category]
+ pics=getCodes()
+ const id=pics[0],plate=data.plates[n],step=data.out[id]||{}
+ const title=data.title[id]
+ $('modes').innerHTML=opts(modes,'mode',category)
+ $('topics').innerHTML=map?'':opts(t,'topic',n)
+ $('name').innerHTML='<span>'+(comparison?'0'+(n+1)+' ／ 06':map?'地势图':id)+'</span>'+title
+ $('stage').className='stage'+(map||hud?' full':'')+(story?' storyMode':'')
+ $('pager').hidden=map
+ $('i').textContent=(n+1)+' / '+t.length
+ const rows=category===1?[
+   ['跟盐队上山，还是沿悬栈绕行','把山路留给玩家自己辨别。盐号的货从石阶上去，空栈道绕到山涧另一侧。','固定机位预演，画面可切换有无界面。'],
+   ['等第九个人上船','拉开镜头看脚下的空间。左边水轮，后方船只和木闸，右边是过秤婆。铃一响，阿衡就要从绞盘边过来。','动作近景在甲5、乙5、丙5。此处只看玩家能掌握什么。']
+ ][n]:map?['先往高处找人，再从低处接人','红线沿驮道上山，金色虚线沿洗篓滑道返县，青线进水碓。两条点线分别通往三魔的席位和阿蓠带路的淹村。','点击地图上的地名看分镜。位置和高差为示意。']:comparison?[plate.subtitle,plate.paragraph,plate.q]:[step.title,step.story,step.quote]
+ $('subtitle').textContent=rows[0];$('copy').textContent=rows[1];$('quote').textContent=rows[2]
+ frame('art',pics)
+ $('controls').innerHTML=comparison?'<span>拖动对照</span>'+['','甲乙','甲丙','乙丙'].map(k=>tag(k?k[0]+' · '+k[1]:'单图','data-pair="'+k+'"',duo===k)).join(''):(hud||map?tag(map?'路线标注':'模拟界面','data-hud="1"',map?mapLabels:labels)+tag('纯原画','data-hud="0"',map?!mapLabels:!labels):'<span>'+step.subhead+'</span>')
+ let controls=pics.map(k=>'<a target="_blank" rel="noopener" href="'+source(k)+'">'+(map?'山体底图':k+' 原图')+' ↗</a>').join('')
+ if(map)controls='<a href="'+(mapLabels?'预览/行路图.jpg':source('图底'))+'" target="_blank" rel="noopener">'+(mapLabels?'路线原图':'底图原画')+' ↗</a>'
+ if(!comparison&&!map)controls=mark(id)+controls
+ if(comparison&&!duo)controls='<button id="suite" data-suite>选整套</button>'+controls
+ $('artlinks').innerHTML=controls+'<button id="fullpage" data-max>大图模式</button>'
+ $('side').className='side'+(story?' note':'')
+ $('side').innerHTML=comparison?[...styles].map((s,i)=>{
+   const code=s+(n+1),is=pics.includes(code)
+   return '<div class="item"><button data-style="'+s+'" aria-label="单看'+code+' '+ans[i]+'" class="switch '+(is?'active':'')+'"><img src="'+source(code)+'" alt=""><span>'+code+'　'+ans[i]+'</span></button><div class="choice"><small>'+small[i]+'</small>'+mark(code)+'</div></div>'
+ }).join(''):story?'<div class="tag">'+step.subhead+'</div><h2>'+step.title+'</h2><p>'+step.story+'</p><p class="quote">'+step.quote+'</p>':''
+ $('trail').hidden=!story
+ $('trail').innerHTML=story?t.map((v,i)=>{const code=order[category]+(i+1);return tag('<img loading="lazy" src="'+source(code)+'" alt=""><span>'+code+'　'+v+'</span>','data-topic="'+i+'"',i===n)}).join(''):''
+ $('mapBelow').hidden=!map
+ if(map)$('mapLinks').innerHTML=[['镜2','空船'],['路1','驮道'],['路2','食楼'],['甲6','三魔'],['路3','竹园'],['镜4','水牢'],['镜5','盐号'],['路5','戏台'],['路4','淹村'],['机2','水碓'],['镜6','官渡']].map(([id,s])=>'<button data-open="'+id+'">'+s+' ↗</button>').join('')
+ count()
+ if($('viewer').open)bigger()
+ try{history.replaceState(null,'','#'+encodeURIComponent(id+(duo&&comparison?'-'+duo:'')))}catch{}
+}
+function move(v){
+ const size=data.scenes[category].length
+ n=(n+v+size)%size
+ if(duo)pointer=50
+ draw()
+}
+$('viewer').onclose=()=>{const r=$('art').querySelector('.slide');if(r){r.value=pointer;$('art').style.setProperty('--part',pointer+'%')}$('big').innerHTML=''}
+$('picked').onclick=()=>{showChoices();$('drawer').showModal()}
+$('copyBtn').onclick=async()=>{
+ const ta=$('opinion')
+ ta.focus();ta.select()
+ let ok=false
+ try{await navigator.clipboard.writeText(ta.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+ $('notice').textContent=ok?'选图文字已复制':'已选中文字，可手动复制'
+}
+$('alloff').onclick=()=>{
+ if(Date.now()>clearUntil){clearUntil=Date.now()+4500;$('alloff').textContent='再按一次清空';return}
+ choices.clear();keep();count();showChoices()
+}
+$('prev').onclick=$('vm').onclick=()=>move(-1)
+$('next').onclick=$('vp').onclick=()=>move(1)
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const d=b.dataset
+ if('close'in d){$(d.close).close();return}
+ if('max'in d){bigger();return}
+ if('pick'in d){changePick(d.pick);return}
+ if('drop'in d){changePick(d.drop);showChoices();return}
+ if('suite'in d){
+   const set=data.plates.map((_,i)=>single+(i+1))
+   const clear=set.every(i=>choices.has(i))
+   for(const i of set)clear?choices.delete(i):choices.add(i)
+   keep();count();return
+ }
+ if('mode'in d){if(category!==+d.mode){category=Number(d.mode);n=0}}
+ else if('topic'in d)n=Number(d.topic)
+ else if('style'in d){single=d.style;duo=''}
+ else if('pair'in d){duo=d.pair;if(duo)single=duo[0];pointer=50}
+ else if('hud'in d){if(category===4)mapLabels=d.hud==='1';else labels=d.hud==='1'}
+ else if('open'in d){if($('viewer').open)$('viewer').close();if($('drawer').open)$('drawer').close();dest(d.open)}
+ else return
+ draw()
+ if('style'in d||'open'in d||'topic'in d||'mode'in d)window.scrollTo(0,0)
+})
+document.addEventListener('keydown',e=>{
+ if($('drawer').open||e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,textarea'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ if(category===0&&'123'.includes(e.key)&&e.key.length===1){single=styles[+e.key-1];duo='';draw()}
+})
+function start(){
+ let parts=[]
+ try{parts=decodeURIComponent(location.hash.slice(1)).split('-')}catch{}
+ dest(parts[0])
+ if(!category&&['甲乙','甲丙','乙丙'].includes(parts[1]))duo=parts[1]
+ draw()
+}
+window.addEventListener('hashchange',start)
+start()
+</script>
+</body>
+</html>
