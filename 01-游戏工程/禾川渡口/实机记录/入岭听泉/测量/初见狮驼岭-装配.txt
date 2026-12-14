@@ -1,4 +1,4 @@
-00:00.241  blend            | Read blend: "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/01-游戏工程/禾川渡口/制作/初见狮驼岭.blend"
+00:00.796  blend            | Read blend: "/Users/xm/Desktop/xm_project/code/game_project/狮驼岭/01-游戏工程/禾川渡口/制作/初见狮驼岭.blend"
 装配核查 177 网格 4084803 面 0 骨架 59 有路径贴图
 缺少的文件 [] 使用绝对路径 []
 蒙皮 []

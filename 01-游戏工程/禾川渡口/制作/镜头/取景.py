@@ -134,7 +134,7 @@ assert plan,'选定的镜头不在本段时间线上'
 
 def wait_for_power():
     """笔记本渲染长片时，在帧间保护已经完成的工作。不改系统电源设置。"""
-    if not (arg.animate and arg.tour and sys.platform=='darwin'):return
+    if sys.platform!='darwin' or arg.grey or not (arg.tour or arg.metal):return
     waiting=False
     while True:
         try:
@@ -144,7 +144,9 @@ def wait_for_power():
         if not value:return
         level,mode=int(value[1]),value[2].strip()
         charging="'AC Power'" in state and mode in ('charging','charged')
-        if level>(10 if waiting else 7) or (charging and level>=(5 if waiting else 3)):
+        # 高采样定景有时持续数分钟，比动画帧多留一段退出余量。
+        stop=7 if arg.animate else 10
+        if level>(stop+3 if waiting else stop) or (charging and level>=(5 if waiting else 3)):
             if waiting:print('电量已恢复，接着取景。',flush=True)
             return
         if not waiting:print(f'电量仅剩 {level}%，已在完整帧之间暂停，等待充电。',flush=True)

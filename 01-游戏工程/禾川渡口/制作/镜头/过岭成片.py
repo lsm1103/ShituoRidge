@@ -73,7 +73,7 @@ def read(folder):
         markers+=['[CHAPTER]',f'TIMEBASE=1/{fps}',f'START={a-1}',f'END={b-1}','title='+title]
     (folder/'章节.txt').write_text('\n'.join(markers)+'\n')
     print(log,flush=True)
-    return run,curtain,lines
+    return run,curtain,lines,chapters
 
 def mux(folder,n,curtain,temp):
     audio=mix(folder/'声音时序.tsv',round(n*rate/fps),curtain=curtain)
@@ -91,7 +91,7 @@ def mux(folder,n,curtain,temp):
          '-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-force_key_frames','chapters',
          '-c:a','aac','-b:a','224k','-movflags','+faststart',str(temp)],check=True)
 
-def audit(movie,run,curtain,lines):
+def audit(movie,run,curtain,lines,expected):
     n=len(run)
     streams=probe(movie)
     v=next(x for x in streams if x['codec_type']=='video')
@@ -101,7 +101,13 @@ def audit(movie,run,curtain,lines):
         or a['channels']!=2 or int(a['sample_rate'])!=rate or abs(float(a['duration'])-n/fps)>.03):
         raise ValueError('音画规格异常')
     chapters=json.loads(sp.check_output(['ffprobe','-v','error','-show_chapters','-of','json',str(movie)]))['chapters']
-    if len(chapters)!=7:raise ValueError('缺少章节')
+    if len(chapters)!=len(expected) or len(expected)!=7:raise ValueError('缺少章节')
+    delta=0.
+    for i,((frame,name),chapter) in enumerate(zip(expected,chapters)):
+        stop=expected[i+1][0]-1 if i+1<len(expected) else n
+        if chapter['tags']['title']!=name:raise ValueError(f'第 {i+1} 章名称不符')
+        delta=max(delta,abs(float(chapter['start_time'])-(frame-1)/fps),abs(float(chapter['end_time'])-stop/fps))
+    if delta>.00101:raise ValueError('章节时间与实机动作相差超过 1 毫秒')
     decoder=['ffmpeg','-v','error','-xerror','-threads','2','-filter_threads','1','-i',str(movie)]
     pixels=sp.check_output([*decoder,'-an','-vf','scale=160:90:flags=area,format=gray','-threads','1','-f','rawvideo','-'])
     y=np.frombuffer(pixels,np.uint8).reshape(n,-1)
@@ -120,6 +126,7 @@ def audit(movie,run,curtain,lines):
     if np.any(rms<.001) or float(np.max(np.abs(sound)))>=1:raise ValueError('请复查压片后的音量')
     lines.extend(['','成片复核',
         f'顺序解码 {n} 帧。H.264，{W} × {H}，每秒 {fps} 帧。七个章节。双声道 AAC，{rate} 赫兹。',
+        f'从成片中复读七章名称和起止时间，较实录的最大偏差为 {delta*1000:.3f} 毫秒。',
         f'解码后左右均方根振幅 {rms[0]:.5f}、{rms[1]:.5f}，峰值 {float(np.max(np.abs(sound))):.5f}。',
         '将每帧缩小至 160 × 90 取亮度，在转场以外的相邻帧之间检查变化。最低均值 %.2f（0 至 255），亮度采样完全相同的相邻帧 %d 对。'%(luma[mask].min(),len(quiet)),
         '转场外平均变化较大的七个位置列出较晚的一帧，供返回原画面查看。'])
@@ -131,7 +138,7 @@ def audit(movie,run,curtain,lines):
         raise ValueError('画面中未看到完整转场，请核对读屏时间')
     lines.append('第 %s 至 %s 帧转场实测亮度均值为 '%(frames[0]+1,frames[-1]+1)+'、'.join(f'{x:.1f}' for x in levels)+'。')
     for i in high:lines.append(f'第 {i+1} 帧　{run[i]["动作"]}　亮度变化均值 {steps[i]:.2f}')
-    lines.extend(['','检查跟随人物步行的连续画面。跳过转场、主动切镜及进入剧情的第一帧。'])
+    lines.extend(['','检查上山与沿街状态内的连续画面，包含沿街起步前的停留。候钟可能包含迈向钟台的最后几步。状态时长不等于步行时长。'])
     for name in ('上山','沿街'):
         walked=np.array([row['动作']==name for row in run])
         indices=np.flatnonzero(walked[1:]&walked[:-1])+1
@@ -151,13 +158,13 @@ def main():
     folder=opt.目录.resolve()
     folder.mkdir(parents=True,exist_ok=True)
     if not (opt.只合片 or opt.复核):record(folder)
-    run,curtain,lines=read(folder)
+    run,curtain,lines,chapters=read(folder)
     if opt.只录制:return
     path=OUT if opt.复核 else OUT.with_name('.合片中-'+OUT.name)
     if not opt.复核:
         OUT.parent.mkdir(exist_ok=True,parents=True)
         mux(folder,len(run),curtain,path)
-    audit(path,run,curtain,lines)
+    audit(path,run,curtain,lines,chapters)
     if not opt.复核:
         path.replace(OUT)
         LAB.mkdir(exist_ok=True,parents=True)

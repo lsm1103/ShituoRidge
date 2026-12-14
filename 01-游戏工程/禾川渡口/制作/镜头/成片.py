@@ -1,6 +1,7 @@
 """用同一时序生成三维逐帧画面、录制运行版、合成并复查影片。具体用法见制作说明。"""
 from pathlib import Path
 import os, sys, argparse, json, shutil, subprocess as sp
+import signal, time
 from fractions import Fraction
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +43,54 @@ def check(path,width,audio):
         raise ValueError(f'{path} 声道或时长有误')
     return v,a
 
+def playing():
+    # 只查询本机游戏进程和本机游戏网页服务是否存在，不读取窗口、页面或输入。
+    def found(*pattern):
+        result=sp.run(['/usr/bin/pgrep',*pattern],stdout=sp.DEVNULL)
+        if result.returncode not in (0,1):raise RuntimeError('无法检查游玩状态')
+        return not result.returncode
+    return found('-x',GAME.name) or found('-f',r'(^|[ /])渡口[.]py([[:space:]]|$)')
+
+def parallel_render(own=None):
+    """只读符合后台 Blender 命令的进程号。交互编辑器不阻塞拍摄。"""
+    result=sp.run(['/usr/bin/pgrep','-f',r'^(.*/)?Blender[[:space:]]+.*(-b|--background)([[:space:]]|$).*'],stdout=sp.PIPE,text=True)
+    if result.returncode not in (0,1):raise RuntimeError('无法检查其他离线绘制任务')
+    return any(int(pid)!=own for pid in result.stdout.split())
+
+def yield_to_game(*cmd,stagger=False):
+    """只打断自己启动的子进程。下次从上一张完整的画面之后继续。"""
+    def blocker(own=None):
+        if playing():return '游戏或网页服务已打开'
+        if stagger and parallel_render(own):return '正在进行其他后台绘制'
+        return ''
+    while True:
+        waiting=blocker()
+        if waiting:
+            print(waiting+'，暂缓本片取景。',flush=True)
+            while blocker():time.sleep(4)
+            time.sleep(10)
+            continue
+        child=sp.Popen([str(s) for s in cmd],cwd=ROOT)
+        try:
+            while child.poll() is None:
+                try:
+                    child.wait(timeout=2.)
+                except sp.TimeoutExpired:
+                    waiting=blocker(child.pid)
+                    if waiting:
+                        if child.poll() is None:
+                            print(waiting+'，中止本次取景并保留已完成帧。',flush=True)
+                            child.send_signal(signal.SIGINT)
+                            child.wait()
+                        break
+            else:
+                if child.returncode:raise sp.CalledProcessError(child.returncode,cmd)
+                return
+        finally:
+            if child.poll() is None:
+                child.send_signal(signal.SIGINT)
+                child.wait()
+
 def render(stage,folder,width,opt):
     # Blender 对每个新帧先写隐藏的临时文件。重启默认只接上完整画面之后的帧。
     if stage in ('实机','别景实机'):
@@ -54,7 +103,7 @@ def render(stage,folder,width,opt):
                      (folder.parent/'calmSide',['-sideFilm','-movie','-sceneNo',9,'-silentPool'],'静潭复拍')]
         for name,extra,log in takes:
             name.mkdir(parents=True,exist_ok=True)
-            run(GAME,'-screen-fullscreen',0,'-screen-width',width,'-screen-height',round(width*9/16),
+            run(GAME,'-screen-fullscreen',0,'-screen-width',768,'-screen-height',432,'-frameWidth',width,
                 '-terrain','-journey','-ferryCheck',name,*extra,'-logFile',folder/(log+'.log'))
         return
     flags=['--width',width]
@@ -71,8 +120,11 @@ def render(stage,folder,width,opt):
         if not indices:continue
         # 片长一分，实际计算需要许多小时。逐镜重开，避免在两个场景和多轮换镜后一直占着显存。
         groups=[[i] for i in indices] if stage=='终渲' else [indices]
+        def launch(*cmd):
+            if opt.游玩优先 and stage=='终渲':yield_to_game(*cmd,stagger=opt.错峰)
+            else:run(*cmd)
         for group in groups:
-            run(BLENDER,'-b',ROOT/'制作'/(model+'.blend'),'--disable-autoexec','-t',5,'--python-exit-code',1,
+            launch(BLENDER,'-b',ROOT/'制作'/(model+'.blend'),'--disable-autoexec','-t',5,'--python-exit-code',1,
                 '-P',HERE/'取景.py','--',folder,*flags,'--shots',*group)
 
 def frame_size(path):
@@ -138,12 +190,17 @@ def main():
     ap.add_argument('--采样',type=int)
     ap.add_argument('--用处理器',action='store_true')
     ap.add_argument('--重渲',action='store_true')
+    ap.add_argument('--错峰',action='store_true',help='配合游玩优先，在其他命令行 Blender 绘制期间让出资源')
+    ap.add_argument('--游玩优先',action='store_true',help='苹果电脑上的离线影片在游玩期间自动让出显卡，退出后接着取景')
     ap.add_argument('--镜号',type=int,nargs='+',choices=range(1,len(PLAN)+1))
     group=ap.add_mutually_exclusive_group()
     group.add_argument('--只取景',action='store_true')
     group.add_argument('--只合片',action='store_true')
     opt=ap.parse_args()
     stage=opt.阶段
+    if opt.错峰 and not opt.游玩优先:ap.error('错峰需配合游玩优先')
+    if opt.游玩优先 and (stage!='终渲' or opt.重渲 or opt.只合片 or sys.platform!='darwin'):
+        ap.error('游玩优先用于苹果电脑上可续算的终渲取景')
     if opt.只合片 and stage in STILL:ap.error('这个阶段仅输出静态图片')
     if opt.镜号 and stage in ('实机','别景实机'):ap.error('实机按完整时间线录制')
     width=opt.宽 or WIDTH[stage]

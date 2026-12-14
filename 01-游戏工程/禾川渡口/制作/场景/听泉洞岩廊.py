@@ -210,6 +210,24 @@ def entrance(C,M,A):
     margin=width+.174+.093*np.abs(np.sin(z*.647))
     pull=np.maximum(0,margin-dx)*band(y-cy,-1.31,-.536)
     pts[:,0]+=np.sign(x-cx)*pull
+    # 第二道木架的左柱紧贴内壁。沿岩面凿出一处浅槽，让横过柱身的石棱退到柱背。
+    wall=np.unique(g.tri.get('Scarp',[])).astype(np.intp)
+    cuts=wall[(x[wall]>26.25)&(x[wall]<27.10)]
+    dy,dz=y[cuts]-13.41,z[cuts]-106.91
+    fade=1-(dy/.75)**2-(dz/.78)**2
+    inside=fade>0
+    cuts,dy,dz,fade=(v[inside] for v in (cuts,dy,dz,fade))
+    ramp=np.minimum((x[cuts]-26.25)*1.83,1.)
+    pts[cuts,0]-=.21*ramp*fade**2
+    # 保存扫描细节。按这次位移的逆转置矩阵同步弯曲法线。
+    if len(cuts):
+        normal=np.asarray([g.norm[i] for i in cuts],dtype=float)
+        normal[:,0]/=1-.21*1.83*fade**2*(ramp<1)
+        slope=.84*ramp*fade*normal[:,0]
+        normal[:,1]-=slope*dy/.75**2
+        normal[:,2]-=slope*dz/.78**2
+        normal/=np.maximum(1.e-10,np.linalg.norm(normal,axis=1,keepdims=True))
+        for i,n in zip(cuts,normal):g.norm[i]=tuple(n)
     g.verts=pts.tolist()
     g=C.group('听泉·岩缝蕨草')
     for j in range(47):

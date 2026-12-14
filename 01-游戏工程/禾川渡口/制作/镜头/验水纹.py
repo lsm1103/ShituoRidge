@@ -43,7 +43,7 @@ def capture(path):
 def read(pipe):
     data = pipe.stdout.read(W*H*3)
     if len(data)!=W*H*3:
-        raise ValueError('第九景解码不完整，请复查两次逐帧读屏')
+        raise ValueError('第九景解码不完整，请复查两次逐帧读取游戏画面')
     return np.frombuffer(data,dtype=np.uint8).reshape(H,W,3)[::STRIDE,::STRIDE].astype(np.int16)
 
 
@@ -95,7 +95,7 @@ def estimate(data,pop):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--临时目录',type=Path,default=Path('/private/tmp/stl-art'))
-    ap.add_argument('--缓存',type=Path,help='保留画面采样矩阵供复算，未指定时始终重新读屏')
+    ap.add_argument('--缓存',type=Path,help='保留画面采样矩阵供复算，未指定时始终重新读取游戏画面')
     opt = ap.parse_args()
     if opt.缓存 and opt.缓存.exists():
         raw = np.load(opt.缓存)
