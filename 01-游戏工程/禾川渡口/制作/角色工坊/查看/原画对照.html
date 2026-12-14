@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第九声 · 原画对照</title>
+<style>
+:root{--paper:#e8dfce;--ink:#302823;--cinnabar:#893523;--hair:#b9aa95}
+*{box-sizing:border-box}body{margin:0;background:#ede6d9;color:var(--ink);font:16px/1.65 "Songti SC","Noto Serif CJK SC",serif}
+a{color:var(--cinnabar);text-decoration:none}a:hover{text-decoration:underline}header{background:#292421;color:#efe3d3;padding:12px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:19px;letter-spacing:.15em}
+header a{color:#ebcc98}header div,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.2em}
+main{width:min(94%,1220px);margin:auto;padding:18px 0 60px}nav{gap:6px 4px;padding-bottom:17px;border-bottom:1px solid var(--hair)}
+nav a{padding:4px 10px;color:var(--ink);font-size:15px}nav a[aria-current]{background:var(--cinnabar);color:white;border-radius:3px}nav a:hover{background:#362b26;color:white;text-decoration:none}
+h1,h2,p,figure{margin:0}h1{font-size:29px;letter-spacing:.07em}h1 small{color:#795439;font-weight:400;font-size:16px}
+h2{font-size:19px;margin:1.2em 0 .4em}section{display:flex;gap:1em;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:1em 0 .6em}
+article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+img,a>svg,#ref div>svg{display:block;width:100%;height:auto}figure{background:#877675;position:relative}article img,article a>svg{aspect-ratio:2/3;object-fit:cover}figcaption{position:absolute;top:0;left:0;z-index:1;color:#fff5e5;font:13px/1.5 system-ui;padding:4px 9px;background:#291e19c2;pointer-events:none}
+figure a{display:block;cursor:zoom-in}aside{border-left:3px solid var(--cinnabar);padding-left:1em;max-width:65ch}footer{margin-top:24px;padding:14px 0;border-top:1px solid var(--hair);font-size:14px}
+#original{background:#897b73}#detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#detail figure{display:grid;align-content:center}#detail img{max-height:70vh;object-fit:contain}
+#links a{margin-right:1em}#ref{width:100%;padding:0;border:0;max-width:94vw;max-height:96vh;background:#2b2522}#ref::backdrop{background:#15120fdd}#ref img,#ref div>svg{max-height:93vh;object-fit:contain}
+#ref button{position:absolute;top:6px;right:6px;padding:9px 15px;background:#261b16d9;color:white;border:1px solid #ddc7ab;cursor:pointer}
+@media(min-width:880px){#match{max-width:970px;margin:0 auto}#detail{grid-template-columns:repeat(3,minmax(0,1fr))}#detail img{max-height:49vh}#ref{max-width:1300px}}
+@media(max-width:670px){main{width:96%}header{padding:10px}header div{font-size:14px}nav{gap:2px}nav a{font-size:13px;padding:5px}h1{font-size:24px}section{gap:.2em}figcaption{font-size:10px;padding:3px 5px}article{gap:2px}p,aside{font-size:14px}}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:1px solid #ad9981;color:#753823;padding:12px 16px;gap:.5em;flex-wrap:wrap}
+summary::after{content:"＋";font-size:21px}details[open] summary::after{content:"－"}
+details{margin:16px 0}details figure{margin:6px 0}details .stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}details .stills figure{margin:0}details p{margin-top:12px}details a{margin-right:10px}details figure a{margin:0}
+</style></head><body>
+<header><b>第九声　／　原画对照</b><div><a id="studio">三维转台 ↗</a><a id="story">人物小传 ↗</a><a id="file">模型源文件 ↗</a></div></header>
+<main><nav aria-label="按名选择角色"></nav><section><h1></h1><aside></aside></section>
+<details id="duet"><summary>双人镜头　·　缺耳与过秤婆</summary>
+<div class="stills"><figure><figcaption>甲二 · 原画</figcaption><a href="../../../../../02-设计资料/美术与故事/原画/甲2-脚夫与过秤婆.png"><img loading="lazy" src="../../../../../02-设计资料/美术与故事/原画/甲2-脚夫与过秤婆.png" alt="甲二原画"></a></figure>
+<figure><figcaption>第 1 帧 · 同场实渲</figcaption><a href="../校验/对稿/照面.png"><img loading="lazy" src="../校验/对稿/照面.png" alt="双人正面"></a></figure>
+<figure><figcaption>第 24 帧</figcaption><a href="../校验/对稿/半程.png"><img loading="lazy" src="../校验/对稿/半程.png" alt="半程"></a></figure>
+<figure><figcaption>第 48 帧</figcaption><a href="../校验/对稿/近景.png"><img loading="lazy" src="../校验/对稿/近景.png" alt="靠近"></a></figure></div>
+<p>镜头从湿石路上向两位人物推近。点图可放大。打开场景后按空格播放两秒镜头，源文件需与缺耳、过秤婆的模型保留在同一目录。</p>
+<p><a href="../模型/照面.blend">双人场景 ↗</a><a href="../校验/对稿/双人复核.txt">相交检查 ↗</a></p></details>
+<div id="match"><article id="before"></article></div>
+<h2>人物卡原画</h2><figure id="original"></figure>
+<section><h2>新版三视图</h2><p>同一套模型，正面、侧面、背面。点图放大。</p></section>
+<article id="three"></article>
+<h2>换装与局部</h2><div id="detail"></div>
+<footer><p id="links"></p><p>原画取自角色卡。正面旧图和新版使用各自的影棚光照。渲染图为三维模型的实际输出，转台实时显示会简化毛发和材质。</p></footer>
+</main>
+<dialog id="ref"><button type="button">关闭</button><div></div></dialog>
+<script src="名录.js"></script><script>
+const get=s=>document.querySelector(s),art='../../../../../02-设计资料/美术与故事/角色卡/',ref=get('#ref');
+const figures=(label,url,tag)=>'<figure><figcaption>'+label+'</figcaption><a aria-label="放大'+label+'" href="'+url+'">'+(tag||'<img src="'+url+'" alt="'+label+'">')+'</a></figure>';
+function select(){
+ const p=名录.find(i=>i.name===decodeURIComponent(location.hash.slice(1)))||名录[0],name=p.name,[sheet,y,h]=p.art;
+ const studio='角色工坊.html#'+name;
+ get('nav').innerHTML=名录.map(i=>'<a href="#'+i.name+'" '+(i===p?'aria-current="page"':'')+'>'+i.name+'</a>').join('');
+ get('h1').innerHTML=name+' <small>　'+p.title+' · '+p.type+'</small>';get('aside').textContent=p.note;
+ document.title=name+' · 原画对照 · 第九声';get('#studio').href=studio;get('#story').href=art+name+'.html';get('#file').href='../模型/'+name+'.blend';
+ const plate=(x,width)=>{
+  const single=width<1254,src='<image href="'+art+sheet+'" width="1254" height="1254"/>';
+  const cut=[215,216,223,207,199][p.idx];
+  const line=single?'<svg x="0" y="'+y+'" width="'+cut+'" height="'+h+'" style="overflow:hidden"><g transform="translate(0,-'+y+')">'+src+'</g></svg>':src;
+  return '<svg role="img" aria-label="'+name+'原画" viewBox="'+x+' '+y+' '+width+' '+h+'" style="overflow:hidden;background:#897b74">'+line+'</svg>';
+ };
+ const shot=(label,k)=>figures(label,'../实渲/'+name+'·'+k+'.png');
+ get('#before').innerHTML=p.idx<5?figures('角色卡正面',art+sheet,plate([121,115,121,111,105][p.idx]-h/3,h*2/3))+figures('修改前','../校验/改前/'+name+'.png')+shot('本次实渲','全身0'):shot('常装','全身0')+shot('侧前方','全身31')+shot('换装','乙全身-29');
+ get('#original').innerHTML='<a href="'+art+sheet+'">'+plate(0,1254)+'</a>';
+ get('#three').innerHTML=shot('正面','全身0')+shot('侧面','全身90')+shot('背面','全身180');
+ let items=[['面部','脸24'],['右手与袖口','手17'],['腿与足','脚38'],[p.suits[1],'乙全身-29'],['换装半身','乙半身-22'],['换装手部','乙手25']];
+ if(p.idx<2)items.push([p.idx?'扯袖':'举铃','动半身25'],['动作中的手','动手17'],[p.idx?'挥手':'迈步','换全身23']);
+ p.suits.slice(2).forEach((t,i)=>items.push([t,'丙丁戊己庚辛壬癸'[i]+'全身0']));
+ get('#detail').innerHTML=items.map(q=>shot(...q)).join('');
+ get('#links').innerHTML='<a href="'+art+sheet+'">查看完整原画</a><a href="../校验/逐帧/'+name+'.txt">手臂和衣装复核</a><a href="'+studio+'">回到角色工坊</a>';
+}
+document.addEventListener('click',e=>{const a=e.target.closest('figure a');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();get('#ref div').replaceChildren(a.firstElementChild.cloneNode(true));ref.showModal()});
+ref.onclick=()=>ref.close();get('#duet').open=decodeURIComponent(location.hash.slice(1))==='照面';addEventListener('hashchange',select);select();
+</script></body></html>

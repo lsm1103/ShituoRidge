@@ -118,7 +118,7 @@ async function test(){
      const h=side?"右手":"左手";ids.shots.children.find(b=>b.textContent===h).click();
      for(let frame=model.range[0];frame<=model.range[1];frame++){
       model.seek(frame);
-      if((frame-1)%meta.step===0)assert(pivot.every((v,n)=>Math.abs(v-meta.palms[(frame-1)/meta.step][side][n])<1e-6))
+      if((frame-1)%meta.step===0)assert(pivot.every((v,n)=>Math.abs(v-meta.palms[(frame-1)/meta.step][p.idx===3&&j===1&&side===1?2:side][n])<1e-6))
      }
     }
    }
@@ -160,3 +160,70 @@ async function test(){
  console.log("载入",used.size,"人",count,"套","定妆图",images.size,"张","绘制参数检查",draws,"次");
 }
 test().catch(e=>{console.error(e.stack.slice(0,1050));process.exitCode=1});
+
+// 对照页须能脱机换人，核对所有原画行、旧图、新图和模型链接。
+{
+ const proof=read("原画对照.html"), elements={}, location={hash:""};
+ for(const found of proof.split('<script src=')[0].matchAll(/(?:src|href)="([^"]+)"/g))exists(found[1]);
+ const context=vm.createContext({location,document:{querySelector:k=>elements[k]??=new Tag(),addEventListener(){}},addEventListener(){}});
+ const call=s=>vm.runInContext(s,context);
+ call(read("名录.js"));call(proof.split("<script>")[1].split("</script>")[0]);
+ const shown=new Set();
+ for(const who of call("名录")){
+   location.hash='#'+encodeURIComponent(who.name);call("select()");
+   assert(elements.h1.innerHTML.startsWith(who.name));
+   for(const k of ["#file","#studio","#story"])exists(elements[k].href);
+   for(const k of ["#before","#three","#detail","#original","#links"]){
+     for(const hit of elements[k].innerHTML.matchAll(/(?:src|href)="([^"]+)"/g)){
+       exists(hit[1]);shown.add(hit[1])
+     }
+   }
+   if(who.idx<5)assert(elements["#before"].innerHTML.includes("改前/"+who.name+".png"))
+ }
+ console.log("原画对照页换人和链接核对通过，共",shown.size,"个目标")
+}
+
+// 人物一览的视角、衣装、筛选和翻页。执行本地界面的事件处理函数，核对每条路径。
+{
+ const art=path.resolve(dir,'../../../../../02-设计资料/美术与故事/角色卡');
+ const page=fs.readFileSync(path.join(art,'人物一览.html'),'utf8');
+ const widgets=Object.fromEntries([...page.matchAll(/ id="([a-z]+)"/g)].map(m=>[m[1],new Tag()]));
+ const paths=new Set(),choices=new Set();
+ const verify=target=>{assert(target);assert(fs.existsSync(path.resolve(art,target.split('#')[0])),target+' 文件缺失');paths.add(target)};
+ class Item{constructor(text,value){this.text=text;this.value=value}}
+ const call=vm.createContext({location:{hash:''},Option:Item,document:{getElementById:k=>widgets[k],createElement:k=>new Tag(k)}});
+ const source=page.match(/<script src="([^"]+)"/)[1];
+ verify(source);
+ vm.runInContext(fs.readFileSync(path.resolve(art,source),'utf8'),call);
+ vm.runInContext(page.split('<script>')[1].split('</script>')[0],call);
+ const records=vm.runInContext('名录',call);
+ const click=(ref,t)=>widgets[ref].children.find(v=>v.textContent===t).click();
+ for(const [kind,n] of [['人',7],['妖',8],['群演',3],['全部',18]]){
+   click('filter',kind);assert.equal(widgets.grid.children.length,n);
+   for(const t of ['面部','全身','半身']){
+     click('modes',t);
+     for(const panel of widgets.grid.children)verify(panel.innerHTML.match(/src="([^"]+)"/)[1]);
+   }
+ }
+ let sum=0,count=0;
+ for(const [i,p] of records.entries()){
+   widgets.grid.children[i].click();assert(widgets.viewer.open);assert.equal(widgets.who.textContent,p.name);
+   for(const link of ['bio','all','live','blend','sheet','source'])verify(widgets[link].href);
+   assert.equal(widgets.suits.children.length,p.suits.length);
+   for(const [k,title] of p.suits.entries()){
+     sum++;widgets.suits.onchange({target:{value:String(k)}});
+     for(const btn of [...widgets.views.children]){
+       btn.click();count++;
+       const src=widgets.shot.src;
+       assert(src===widgets.render.href&&src.includes(p.name+'·')&&widgets.out.textContent.includes(title));
+       assert(widgets.source.innerHTML.includes(p.art[0]));
+       verify(src);choices.add(src);
+     }
+   }
+   widgets.next.click();assert.equal(widgets.who.textContent,records[(i+1)%records.length].name);
+   widgets.prev.click();assert.equal(widgets.who.textContent,p.name);
+   widgets.close.click();assert(!widgets.viewer.open)
+ }
+ assert.equal(sum,45);assert.equal(choices.size,333);
+ console.log('人物一览',records.length,'组',sum,'套',count,'个视角',choices.size,'张实渲，四种筛选与前后翻页通过')
+}

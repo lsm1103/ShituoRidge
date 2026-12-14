@@ -114,6 +114,7 @@ document.querySelectorAll('.filters button').forEach((b,i)=>b.onclick=()=>{
 });
 function pick(p){
  if(!p)return;
+ by('proof').href='原画对照.html#'+p.name;
  follow=null;person=p;wear=0;shot=0;last=0;liveTarget=0;
  if(!matching().includes(p))filter='全部';
  const url='#'+encodeURIComponent(p.name);if(location.hash!==url)location.hash=url;

@@ -48,6 +48,7 @@ def head(a):
             return add(e,add(m(t,x),add(m(up,y-.105*x),m(n,h))))
         def lid(u,k):
             w=sin(pi*u)**.78
+            if a.high:return (u-.5)*.054,(.0076 if k>0 else -.0085)*w-.0026*w*u-.0021*u
             return (u-.5)*.05,(.012 if k>0 else -.009)*w
         def sclera(u,v):
             x,y=lid(u,1);l=lid(u,-1)[1];y=l+(y-l)*v
@@ -60,6 +61,7 @@ def head(a):
             c=mix('45281b','9e6030',.61*bump(d,.01,.0035)*(.83+.111*sin(31*k))*(.73-.45*sin(k)))
             c=mix('110d0b',c,ss(.0067,.008,r2))
             c=mix(c,'211a16',ss(.011,.014,d))
+            if a.high:return tint(mix(c,'533b2a',ss(.016,.023,d)),.917-.401*ss(.47,.95,v))
             return tint(mix(c,'ab9481',ss(.014,.0158,d)),.92-.367*ss(.59,1,v))
         g.grid('Iris',53,24,sclera,iris,flip=s<0)
         for k in [-1,1]:
@@ -74,8 +76,8 @@ def head(a):
                     g.strand('Whisker',[p,add(p,m(n,.0039)),add(p,add(m(n,r(.005,.008)),(-.001*s,r(0,.003),-.003)))],.00036,'261812',3,1)
         g.ball('Glint',add(sclera(.553,.629),m(n,.00071)),(.00129,.00111,.0012),'ffe8c6',9,6)
         g.ball('Glint',add(sclera(.604,.559),m(n,.00064)),(.00065,.00061,.0006),'b6c4c4',7,5)
-        for j in range(124 if a.high else 39):
-            u=r(-.024,.018);h=r(.016,.023)
+        for j in range(246 if a.high else 39):
+            u=r(-.024,.018);h=r(.011,.021) if a.high else r(.016,.023)
             q=eye(u,h,-.011);k=r(.001,.006)
             g.strand('Fur',[q,eye(u-.006,h+k,.0021),eye(u-r(.011,.027),h+k,-.004)],r(.00043,.00125),mix('432e24','967252',r(.04,.77)),4,2)
         # 鼻翼沿着螺旋弯曲，鼻腔向内翻。
@@ -126,7 +128,7 @@ def ears(a):
             notch=0
             if s<0:
                 notch=.034*max(0,1-((v-.744)/.091)**2)**.685*max(0,k)**3
-            x=s*(.055+(.098 if s<0 else .071)*v+.012*sin(pi*v)+w*k-notch)
+            x=s*(.055+((.108 if s<0 else .087) if a.high else (.098 if s<0 else .071))*v+.012*sin(pi*v)+w*k-notch)
             z=.043-(.11 if s<0 else .072)*v+.012*sin(v*pi)+shape*(.03*f-.043*max(0,f)**3)+.014*k*shape
             return (x,1.678+l*v-.009*k*shape,z)
         def tone(u,v):
@@ -166,11 +168,11 @@ def mane(a):
         g.strand('Mane',[p,q,lerp(q,add(end,(u*.38,r(.002,.046),-.013)),.53),end],w,c,4,2)
     # 沿耳后到肩颈补足侧鬃，打散下垂边线。
     for side in [-1,1]:
-        for j in range(460 if a.high else 136):
+        for j in range(844 if a.high else 136):
             h=r(1.452,1.716);x=(.078+.02*bump(h,1.602,.075))*side
             z=r(-.013,.057);d=r(.05,.13)
             p=(x*.77,h,z)
-            g.strand('Mane',[p,(x,h+.012,z-.043),(x*1.13,h-.011,z-d*.68),(x*r(.948,1.247),h-r(.019,.097),z-d)],r(.00043,.00194),mix('241914','654734',r(.04,.761)),4,2)
+            g.strand('Mane',[p,(x,h+.012,z-.043),(x*1.13,h-.011,z-d*.68),(x*(r(1.04,1.43) if a.high else r(.948,1.247)),h-r(.019,.097),z-d)],r(.00043,.00194),mix('241914','654734',r(.04,.761)),4,2)
     g.weight(0,lambda x,y,z:skinweight(4,5,(y-1.456)/.135))
     # 短乱鬃从前额逆生，毛束各有自己的分缝与俯仰角。
     for j in range(756 if a.high else 235):
@@ -186,7 +188,7 @@ def burden(a):
     r=a.r
     for s in (1,-1):
         # 沿肩峰转过领口，压在斜襟上面。
-        c='943e2e' if s>0 else '6b4936'
+        c=('71392c' if a.high else '943e2e') if s>0 else '6b4936'
         ps=[(s*.138,1.061,-.063),(s*.171,1.34,-.108),(s*.166,1.383,-.078),(s*.148,1.422,-.021),(s*.153,1.423,.053),(s*.139,1.399,.099),(s*.121,1.347,.143),(s*.071,1.272,.177),(s*.007,1.21,.188),(s*-.116,1.097,.132),(s*-.132,1.033,.013)]
         ps=[(x,y,z+.014*ss(.09,.164,z)) if s==1 else(x,y,z) for x,y,z in ps]
         st=len(g.verts)
@@ -231,10 +233,10 @@ def burden(a):
     g.hoop('Gold',(.129,1.045,.163),.012,Z,.0025,'b47e40')
 def make(a):
     head(a)
-    legs(a,'5a4c41','827260')
+    legs(a,'796556' if a.high else '5a4c41','827260')
     skirts(a,'464343','897259',depth=.329)
     for k in (1,2) if a.high else (1,):
-        blouse(a,*[('303d4c','5f5144','998063'),('6a4b36','413b32','b4966b')][k-1],slot=k,patch='双肩')
+        blouse(a,*[('303d4c','5f5144','998063'),(('39404a' if a.high else '6a4b36'),'413b32','b4966b')][k-1],slot=k,patch='双肩')
     sash(a,'564437','806c51')
     for s in (-1,1):hand(a,s,'895e42',s>0,True)
     burden(a)

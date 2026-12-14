@@ -12,15 +12,15 @@ def preset(n):
     if n==0:shots=shots+['换脚/38/876/774/16']
     return shots
 def main(args):
-    options=['--仅模型','--只复核','--预览命令']
+    options=['--仅模型','--只复核','--预览命令','--显卡','--只出图','--分批']
     flags=set(a for a in args if a.startswith('--'))
     keys=[a for a in args if not a.startswith('--')]
     if flags-set(options):raise SystemExit('选项有误。可用 '+'、'.join(options))
     if not keys:
-        print('用法  重制.py 角色名 [角色名…] [--仅模型 或 --只复核] [--预览命令]')
+        print('用法  重制.py 角色名 [角色名…] [--仅模型 或 --只复核 或 --只出图] [--显卡] [--分批] [--预览命令]')
         print('可传「全部」或指定角色。默认覆盖同名模型、转台和定妆图，然后复核动作。')
         print('、'.join(names));return
-    if '--仅模型' in flags and '--只复核' in flags:raise SystemExit('仅模型和只复核只能选一个')
+    if len(flags&{'--只复核','--仅模型','--只出图'})>1:raise SystemExit('建模、复核和出图选一项')
     if keys==['全部']:keys=names
     bad=set(keys)-set(names)
     if bad:raise SystemExit('未收录 '+'、'.join(sorted(bad)))
@@ -32,8 +32,10 @@ def main(args):
     if '--只复核' not in flags:
         for i in ids:
             shots=[] if '--仅模型' in flags else ['群像',*preset(i)]
-            blender('影棚.py',str(i),'转台','交付',*shots)
-    blender('成片复核.py',','.join(map(str,ids)))
+            gpu=['金属'] if '--显卡' in flags else []
+            blender('影棚.py',str(i),'复拍' if '--只出图' in flags else '转台','交付',*gpu,*shots)
+    if '--只出图' not in flags:blender('成片复核.py',','.join(map(str,ids)))
+    if '--分批' in flags:return
     blender('成片复核.py','汇总')
     run([sys.executable,'-B','编目.py','连接'])
     run(['node','转台核验.cjs'])

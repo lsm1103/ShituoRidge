@@ -40,14 +40,14 @@ def check(lib,a,g,verbose=False):
                 st=g.structure[0][0][0]
                 details.append((i,hits,ids.min(),ids.max(),np.round(np.mean(places,0),3).tolist(),st,[k[0] for k in g.fingers]))
     if details:print(details,flush=True)
-    row='　'.join([a.name,g.name[0]+'手','制作' if a.high else '实机',str(len(tri)),str(n),str(len(summary))]+(['峰值 '+str(max(n for i,n in summary))+'，首末 '+str(summary[0][0])+' 至 '+str(summary[-1][0])] if summary else []))
+    row='　'.join([a.name,g.name[0]+'手'+('（提灯）' if '提灯' in g.name else ''),'制作' if a.high else '实机',str(len(tri)),str(n),str(len(summary))]+(['峰值 '+str(max(n for i,n in summary))+'，首末 '+str(summary[0][0])+' 至 '+str(summary[-1][0])] if summary else []))
     print(row,flush=True)
     return row
 def scan(lib,full=False):
     rows=[]
     def hands(a):
         result=[check(lib,a,g,not full) for g in a.parts if hasattr(g,'skin_faces')]
-        assert len(result)==2
+        assert len(result)==(3 if a.name=='阿蓠' and a.high else 2)
         rows.extend(result)
     if full:
         for idx in range(18):hands(create(idx))

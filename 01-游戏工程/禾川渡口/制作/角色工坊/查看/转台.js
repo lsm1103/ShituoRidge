@@ -220,7 +220,7 @@ class 转台{
    this.h=.394;this.pitch=8;this.yaw=where==='左手'?-38:38
   }
   if(where==='手部'){
-   const prop={2:[.04,.94,.309],3:[.319,.83,.303],4:[.049,1.221,.39],5:[0,1.015,.311],6:[.222,1.204,.384],7:[0,1.094,.342],8:[.263,.816,.329],9:[0,1.174,.411],10:[.066,.905,.231],11:[.312,.853,.36],12:[.168,1.148,.459],13:[0,1.146,.471],14:[.185,1.168,.448],15:[.284,1.091,.357],16:[.312,.785,.365],17:[.136,1.152,.371]};
+   const prop={2:[.04,.94,.309],3:[.319,.83,.303],4:[0,1.113,.313],5:[0,1.015,.311],6:[.222,1.204,.384],7:[0,1.094,.342],8:[.263,.816,.329],9:[0,1.174,.411],10:[.066,.905,.231],11:[.312,.853,.36],12:[.168,1.148,.459],13:[0,1.146,.471],14:[.185,1.168,.448],15:[.284,1.091,.357],16:[.312,.785,.365],17:[.136,1.152,.371]};
    this.goal=prop[k]||[.214,1.03,.238];this.h=k<2?.568:.793;this.pitch=9
   }
   this.draw()
@@ -260,14 +260,17 @@ class 转台{
   g.uniform2f(U.scale,zoom*h/w,zoom);g.uniform2f(U.yaw,Math.sin(rad),Math.cos(rad));g.uniform2f(U.pitch,Math.sin(el),Math.cos(el));
   let pivot=this.goal;
   if(m.palms&&['手部','左手','右手'].includes(this.currentAim)){
-   let palm=side=>m.palms[i][side].map((q,k)=>q*(1-a)+m.palms[j][side][k]*a);
+   let palm=side=>{
+    if(side===1&&m.idx===3&&this.wear===2&&m.palms[i][2])side=2;
+    return m.palms[i][side].map((q,k)=>q*(1-a)+m.palms[j][side][k]*a);
+   };
    if(this.currentAim==='左手'||this.currentAim==='右手')pivot=palm(this.currentAim==='左手'?0:1);
    else if(m.idx<2){
     pivot=palm(m.idx===1&&this.range[0]===1?0:1);
     if(m.idx===0&&this.range[0]===1&&this.pose>16&&this.pose<73)pivot[1]-=.074*Math.min(1,(this.pose-16)/14,(73-this.pose)/14);
    }else{
     const left=palm(0),right=palm(1);
-    pivot=right.map((x,k)=>.66*x+.34*left[k]);
+    pivot=m.idx===3?[right[0],right[1]-(this.wear===2?.128:.026),right[2]]:right.map((x,k)=>.66*x+.34*left[k]);
    }
   }
   g.uniform2fv(U.shift,this.offset);g.uniform3fv(U.pivot,pivot);

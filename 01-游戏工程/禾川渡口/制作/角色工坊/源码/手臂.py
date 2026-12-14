@@ -1,7 +1,9 @@
 """腕与掌共用过渡环，各指按掌指、近节和远节弯曲。"""
 from 作坊 import *
 from 掌面 import Palm
+import 手骨
 def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
+    detail=手骨.relief(a) if a.high else 0
     elbow=(s*.3566,1.172,.0104);wrist=(s*.486,1.0495,.193)
     j=9 if s<0 else 18
     bar=getattr(a,'bar',None)
@@ -20,6 +22,8 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
         return .046+.0071*bump(t,.223,.212)-.016*ss(.312,.96,t)
     def fore(t,b,r=0):
         k=profile(t)*(1+.045*cos(3*b+2*t)+.013*sin(b+5*t))*slender+r
+        if a.high:
+            k+=slender*(手骨.fore_shape(t,b,detail)+手骨.artery(t,b,detail))
         w=add(m(v,cos(b)),m(du,(1-.193*ss(.63,1,t))*sin(b)))
         return add(lerp(elbow,wrist,t),m(w,k))
     # 手腕端保持椭圆，最末端完全随掌心转动。
@@ -36,18 +40,29 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
         armstep=m(sub(fore(.701,b),fore(.661,b)),.298/.04)
         palmstep=add(m(along,.066),add(m(across,.0026*cos(b)),m(curl,.0034*sin(b))))
         r=add(lerp(start,target,t1*t1*(3-2*t1)),m(add(m(armstep,1-t1),m(palmstep,-t1)),t1*(1-t1)))
+        if a.high:
+            # 尺骨茎突、桡骨和腕背伸肌腱。腕侧轮廓到达掌根后收紧。
+            bony=.00289*bump(modangle(b+2.83),0,.362)*bump(t1,.587,.232)
+            bony+=.00171*bump(modangle(b+.071),0,.491)*bump(t1,.778,.183)
+            tendon=sum(bump(modangle(b-x),0,.13) for x in (-.837,-1.325,-1.946))
+            relief=(bony+(.00098*tendon-.00034)*bump(t1,.601,.42))*detail*slender
+            relief+=手骨.artery(h,b,detail)*ss(.963,.673,h)
+            return add(r,m(add(m(v,cos(b)),m(du,sin(b))),relief))
         return add(r,m(add(m(v,cos(b)),m(du,sin(b))),(.0026*bump(abs(cos(b)),.941,.16)+.00051*cos(5*b))*bump(t1,.61,.238)))
     shell=Palm(g,s,a.high,c)
-    rows=35 if a.high else 25
+    shell.detail=detail
+    rows=67 if a.high else 25
     def armBlend(h):return skinweight(j,j+1,(h-.632)/.325)
-    shell.forearm(rows,edge,lambda u,v:tint(c,.94-.21*ss(.4,0,v)+.045*cos(3*tau*u+3*v)),lambda v:armBlend(v*1.145-.166))
+    shell.forearm(rows,edge,lambda u,v:手骨.arm_color(c,u,v,detail) if a.high else tint(c,.94-.21*ss(.4,0,v)+.045*cos(3*tau*u+3*v)),lambda v:armBlend(v*1.145-.166))
     def bracelet(h,b,extra):
         vec=edge(b/tau,(h+.166)/1.145)
         return add(vec,m(add(m(v,cos(b)),m(du,sin(b))),extra))
     def on_arm(x,y,z):
         return armBlend(clamp(dot(sub((x,y,z),elbow),axis)/size(sub(wrist,elbow))))
     basearm=len(g.verts)
-    if armwrap:
+    if armwrap and a.high and a.idx==0:
+        手骨.hem(g,bracelet,s)
+    elif armwrap:
         g.bone=j
         for k in range(6):
             def linen(u,t):
@@ -56,12 +71,14 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
             g.grid('Linen',27,5,linen,lambda u,v:tint('a38a6b' if k else '55433d',.651+.277*sin(v*pi)+.038*sin(65*u)),(.7,.21),s<0)
             g.tube('Linen',[linen(t/32,.92)for t in range(33)],.0017,'665040',4,True)
         for k in range(2):g.tube('Cord',[bracelet(.76+.034*k+.032*sin(b),b,.0092)for b in np.linspace(0,tau,26)],.0028,'643328',5,True)
-    elif a.idx in (1,3,8): 
+    elif not a.high and a.idx in (1,3,8):
         for k in range(2):g.tube('Cord',[bracelet((.633 if a.idx in (3,8) else .765)+.022*k+.014*sin(b+k),b,.00155)for b in np.linspace(0,tau,31)],.00259,'6f3325',6,True)
     if a.high:
-        for k in range(68 if not armwrap else 17):
-            h=a.r(.1,.674 if not armwrap else .206);b=a.r(0,tau)
-            g.strand('Brow',[fore(h,b,-.0004),fore(h+.014,b+.028,.0008),fore(h+.044,b+.065,.0003)],.00022,tint(c,.467),3,1)
+        rnd=random.Random(137*int(a.idx)+s)
+        for k in range(110 if a.idx not in (2,3,5) else 36):
+            h=rnd.uniform(.143,.681);b=rnd.uniform(-3.12,.207)
+            r=rnd.uniform(.013,.043)
+            g.strand('Brow',[fore(h,b,-.00024),fore(h+r*.397,b+.016,.00063),fore(h+r,b+.073,.00039)],.000116,tint(c,.577),3,1)
     g.weight(basearm,on_arm)
     g.bone=j+1
     def surface(u,v):
@@ -87,23 +104,53 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
     g.fingers=[]
     def digit(points,radii,normal,is_thumb=False):
         start=len(g.verts)
-        ts=crv([(*p,float(r)) for p,r in zip(points,radii)],3 if a.high else 2)
+        ts=crv([(*p,float(r)) for p,r in zip(points,radii)],5 if a.high else 2)
+        index=4 if is_thumb else i
         def loc(t,theta,k=0):
             i=round(t*(len(ts)-1));a1=ts[i];p=a1[:3];r=a1[3]
             d=unit(sub(ts[min(len(ts)-1,i+1)],ts[max(i-1,0)]))
+            if a.high:
+                # 连续插值使指甲、细纹贴住指面，避免量化后落在同一圈。
+                f=clamp(t)*(len(ts)-1);ix=min(len(ts)-2,int(f))
+                p=lerp(ts[ix],ts[ix+1],f-ix)
+                r=ts[ix][3]+(ts[ix+1][3]-ts[ix][3])*(f-ix)
+                left=sub(ts[ix+1],ts[max(0,ix-1)])
+                right=sub(ts[min(len(ts)-1,ix+2)],ts[ix])
+                d=unit(lerp(unit(left),unit(right),f-ix))
             if is_thumb:
                 n=unit(sub(normal,m(d,dot(d,normal))));side=m(unit(cross(d,n)),s)
             else:
                 side=unit(sub(across,m(d,dot(d,across))));n=m(unit(cross(side,d)),s)
+            if a.high:
+                # 指节有硬的指背和较软的指腹。末节甲床逐渐变平。
+                curve=手骨.touch(t,theta,is_thumb,index,detail)
+                pad=max(0,-cos(theta));nail=max(0,cos(theta))
+                gain=1-.103*nail**5*bump(t,.821,.113)
+                depth=(r*gain+k+curve)*cos(theta)
+                width=(r*(.946+.014*pad)+k+curve*.47)*sin(theta)
+                return add(p,add(m(n,depth),m(side,width)))
             return add(p,add(m(n,(r+k)*cos(theta)),m(side,(r+k)*.961*sin(theta))))
         shell.finger(4 if is_thumb else i,loc,lambda u,v:(.868+.066*ss(.01,.23,v)+.034*cos(v*5*pi)+.028*cos(u*tau))*(1+.12*ss(.72,1,v)))
         # 圆角甲板沿末节弧面敷设。
         def nail(u,v):
             t=.718+.179*v+.013*(2*u-1)**2*(1-2*v);d=.726*(2*u-1)*(.772+.228*sin(pi*v))
             return loc(t,d,.00022+.00067*sin(u*pi)*sin(v*pi))
-        g.grid('Nail',9,5,nail,lambda u,v:mix(tint(c,.90+.098*sin(pi*u)),'ead0ac',.245+.29*ss(.774,.947,v)-work*.11))
-        for t in (.39,.67):
-            g.tube('Skin',[loc(t+.009*sin(k*pi/6+t*8),.79*k/4,.00009) for k in range(-4,5)],.000227,tint(c,.774),4)
+        if a.high:
+            def plate(u,v,h=0):
+                t=(.693 if not is_thumb else .68)+(.195 if not is_thumb else .216)*v
+                t+=.018*(2*u-1)**4*(1-1.52*v)
+                d=.846*(2*u-1)*(.773+.227*sin(pi*v)**.55)
+                return loc(t,d,h+.000291+.000641*sin(u*pi)*sin(v*pi)+.00012*v)
+            def polish(u,v):
+                border=ss(.78,.94,v)+.133*bump(v,.156,.101)
+                return mix(tint(c,.765+.216*sin(pi*u)), 'dfb697',.307+.291*border)
+            g.grid('Nail',13,13,plate,polish,flip=s<0)
+            g.tube('Skin',[plate(k/15,.001,.00004)for k in range(16)],.000347,tint(c,.787),5)
+            g.tube('Nail',[plate(k/15,.966,.00008)for k in range(16)],.00021,mix(c,'d2a279',.65),5)
+        else:
+            g.grid('Nail',9,5,nail,lambda u,v:mix(tint(c,.90+.098*sin(pi*u)),'ead0ac',.245+.29*ss(.774,.947,v)-work*.11))
+            for t in (.39,.67):
+                g.tube('Skin',[loc(t+.009*sin(k*pi/6+t*8),.79*k/4,.00009) for k in range(-4,5)],.000227,tint(c,.774),4)
         g.fingers.append((start,len(g.verts),points))
         if a.high:
             parent=j+1
@@ -134,6 +181,8 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
             prev=joints[max(0,k-1)];phi=(.06+.04*(3-i)) +angle*(.12+.51*ss(.188,.585,(prev+t)/2)+.35*ss(.512,.874,(prev+t)/2))
             h+=length*(t-prev)*cos(phi);z+=length*(t-prev)*sin(phi)
             path.append(q(h,b*(1+(.051 if grip else .165)*t)+.00067*sin(i+4*t),z))
+        loose=a.high and not any((grip,bar,serving,pinch)) and not (a.idx==1 and s<0)
+        if loose:path=手骨.loosen(joints,top,i,b,length,q)
         if serving:
             path=[q(top+length*t,b*(1+.109*t),-.001+.028*t**1.5+.0058*sin(pi*t)) for t in joints]
         if grip and (fitted or a.iscrowd):
@@ -166,8 +215,20 @@ def hand(a,s,c='af7756',grip=False,armwrap=False,slot=0,slender=1,work=0):
             reach=(.062,.076,.082,.078)[i]
             # 纸置于掌心内侧。四指末节展平，拇指从另一面贴合。
             path=[q(h0+reach*t,b*(1+.129*t),d)for t,d in zip(joints,[-.002,.0004,.0035,.009,.015,.022,.0267,.0303,.032,.034,.0343])]
+            if a.high:
+                # 纸面约束保留，食指和中指略有错位，沿折线自然拢指。
+                lo=(.0026,-.0001,-.00113,-.00192)[i]
+                spread=(.0036,.00132,.00032,-.00136)[i]
+                fan=(.0029,.0012,.00013,-.00086)[i]
+                short=(.0068,.004,.0008,.00183)[i]
+                for r,t in enumerate(joints):
+                    shift=lo*ss(.0,.91,t)+spread*ss(.29,1,t)+fan*ss(.52,1,t)
+                    shift+=.00126*sin(pi*t)*s+.00165*(t**2)*s
+                    path[r]=add(path[r],add(m(across,shift),m(along,-short*ss(.21,1,t))))
         digit(path,[rad*f for f in thick],m(curl,-1))
     points=[(.019,.016,.005),(.034,.023,.008),(.05,.033,.013),(.063,.043,.017),(.077,.052,.022),(.085,.056,.025),(.096,.059,.028),(.106,.059,.03),(.115,.056,.031),(.119,.053,.03),(.121,.05,.03)]
+    if loose:
+        points=[(.019,.016,.005),(.034,.023,.008),(.05,.033,.013),(.063,.043,.017),(.074,.049,.022),(.083,.051,.025),(.092,.052,.028),(.101,.052,.031),(.111,.051,.035),(.116,.050,.037),(.12,.049,.038)]
     if grip:points=[(h-.026*ss(.061,.12,h),w-.041*ss(.063,.12,h),d+.039*ss(.053,.113,h)) for h,w,d in points]
     if grip and a.iscrowd:
         points=[(.018,.016,.006),(.029,.026,.012),(.037,.034,.017),(.044,.043,.024),(.049,.052,.036),(.051,.056,.048),(.054,.055,.061),(.063,.051,.071),(.075,.044,.079),(.084,.035,.08),(.089,.03,.078)]

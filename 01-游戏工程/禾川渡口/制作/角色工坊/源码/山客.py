@@ -85,9 +85,9 @@ def kitchen(a):
         skirts(a,col,'97744c',slot,.291);sash(a,'634232','966a42',slot)
     apron(a,2)
     g=a.part('破碗 · 釉下裂',3,1)
-    bowl(g,add(p,(0,-.00712,0)),.138,.114,'c8b493','614832',chip=True,foot=.686)
+    bowl(g,add(p,(0,-.00262 if a.high else -.00712,0)),.138,.114,'c8b493','614832',chip=True,foot=.686)
     g=a.part('托盘 · 碟与菜',3,2)
-    p=add(p,(0,-.00378,.029))
+    p=add(p,(0,.00047 if a.high else -.00378,.029))
     plate(g,p,.177)
     for k in (-1,0,1):
         loc=add(p,(k*.107,.013,.048 if k else -.058))

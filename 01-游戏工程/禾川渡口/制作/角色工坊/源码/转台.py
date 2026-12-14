@@ -136,16 +136,19 @@ def archive(idx):
         restpt=arm.data.bones[label].matrix_local.translation
         pt=restpt+Vector((side*.2835,.7422,-.6073))*.082+Vector((-side*.721,-.2524,-.645))*.012
         hands.append((lookup[label],pt))
+    if idx==3 and '提灯掌心' in arm:hands.append((lookup['RightHand'],Vector(arm['提灯掌心'])))
     rest=[arm.data.bones[n].matrix_local.inverted() for n in labels]
     step=1 if idx<2 else 4
-    scale=arm.scale.x
+    scale=arm.scale.z
+    from mathutils import Matrix as Mat
+    fit=Mat.Diagonal(Vector((arm.scale.x/scale,arm.scale.y/scale,1,1)))
     clips=[(m.name,m.frame) for m in sorted(scene.timeline_markers,key=lambda m:m.frame)]
     for frame in range(1,scene.frame_end+1,step):
         scene.frame_set(frame)
         pose=[arm.pose.bones[n].matrix@rest[i] for i,n in enumerate(labels)]
-        palms.append([[round(x,5),round(z,5),round(y,5)] for x,y,z in (pose[j]@p for j,p in hands)])
+        palms.append([[round(x,5),round(z,5),round(y,5)] for x,y,z in (fit@pose[j]@p for j,p in hands)])
         pose.extend(arm.matrix_world.inverted()@o.matrix_world for o in static)
-        matrices=np.array([tuple(map(tuple,m))for m in pose],dtype='<f4')
+        matrices=np.array([tuple(map(tuple,fit@m))for m in pose],dtype='<f4')
         assert np.isfinite(matrices).all()
         mats.append(matrices[:,:3,:].copy())
         curves.append([skeys[n].value for n in keys])

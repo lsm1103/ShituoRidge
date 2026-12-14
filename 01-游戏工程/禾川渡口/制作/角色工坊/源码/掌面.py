@@ -1,19 +1,20 @@
 """前臂、掌面、虎口和五指共边。指蹼是两根手指共用的一段边，不用交叠的球填缝。"""
 from 作坊 import *
+from 手骨 import digit_tone
 
 class Palm:
     def __init__(self,g,s,high,c):
         self.g=g;self.left=s<0;self.c=c
         # 四个并排的指根，每个截面有掌侧、背侧、桡侧、尺侧四段。
-        self.a,self.d=(4,4) if high else (3,2)
+        self.a,self.d=(6,6) if high else (3,2)
         self.n=self.a*8+2*self.d
         self.tot=(self.a+self.d)*2
-        self.lo,self.hi=(-2,6) if high else (-1,5)
+        self.lo,self.hi=(-3,9) if high else (-1,5)
         self.low,self.up=5,13
         self.high=high
         self.skin=[];self.relax={}
         self.bases=[];self.rings=[]
-        self.row_count=30 if high else 20
+        self.row_count=50 if high else 20
         self.parts=[]
         g.seamless=True
         g.structure=[]
@@ -95,6 +96,10 @@ class Palm:
                     pad=bump(j,17.4,2.36)*ss(21,19,j)
                     deep=sin(pi*bone/4)**.53
                     lift=(.00139*run+.00269*pad)*(spread-.29)*deep
+                    if self.high:
+                        ridge=bump(abs((bone%1)-.5),0,.176)
+                        lift+=self.detail*deep*(.00158*run*(ridge-.29)+.00181*pad*(spread-.29))
+                        shade+=self.detail*deep*(.093*(ridge-.48)*run-.048*pad)
                     p=add(p,sub(q(0,0,-lift),q(0,0,0)))
                     shade+=deep*((spread-.45)*.076*run-.076*pad)
                 ring.append(self.pt(p,u,v,shade,gentle))
@@ -166,6 +171,8 @@ class Palm:
                         p=lerp(here,p,f)
                 strength=shade(u,v)
                 strength*=1-(.102*bump(v,.397,.048)+.084*bump(v,.678,.036))*(.79+.211*cos(theta))
+                if self.high:
+                    strength=digit_tone(strength,v,theta,thumb,self.detail)
                 if not end:strength=.908+(strength-.908)*f
                 ring.append(self.pt(p,u,v,strength,.64*(1-j/(ext+2)) if j<ext+2 else 0))
             self.join(prev,ring)

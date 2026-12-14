@@ -1,5 +1,6 @@
 """原有头部拓扑按角色重塑。眼、鼻、嘴角与下颌分别锚定在原画的纹理坐标。"""
 from 作坊 import *
+from 眉骨 import split_face,sculpt,complexion
 # 面图、眉间、眼中、瞳距半径、鼻翼、嘴缝、下颌、发际、外眼角。
 GUIDES={
  1:('FaceA',337,268,75,371,422,536,113,126),
@@ -49,7 +50,7 @@ def fit(a,g):
             v[:,2]+=.00171*B(.009,1.524,.028,.012)-.003*B(.019,1.615,.034,.008)
             v[:,1]+=.0019*B(.038,1.617,.024,.004)
     if i in (4,5,6,7,16):v[:,2]-=.0026*B(.038,1.586,.021,.007)
-    g.verts=list(map(tuple,v))
+    if a.high:lines=sculpt(a,g,v,x,y,z,B,S)
     # 图集边缘淡回顶点色，侧脸、眼球、唇内、后颈保留独立几何与肤色。
     mat,cx,cy,dx,nose,mouth,chin,brow,outer=GUIDES[i]
     u=np.interp(ax,[0,.0101,.019,.0329,.048,.059,.072,.092],[0,.31,.563,1,1.355,1.66,1.973,2.17])*dx
@@ -88,6 +89,8 @@ def fit(a,g):
         cols[idx,:3]*=1-intensity*age[idx,None]
     if i==5:cols[idx,:3]*=1.041
     if i in (4,7,15):cols[idx,:3]*=.917
+    if a.high:complexion(a,g,v,cols,x,y,z,S,B,idx,lines)
+    g.verts=list(map(tuple,v))
     g.uv=list(map(tuple,uv));g.col=list(map(tuple,cols))
     g.tri[mat]=g.tri.pop('Face')
     a.eye=(0,1.6,.111)
@@ -259,6 +262,15 @@ def human(a,hairstyle=True):
     g=a.part('脸 · 眉眼与唇线',5)
     阿衡.rnd.seed(227618)
     阿衡.head(g,False)
+    if a.high:split_face(g)
     fit(a,g)
-    if hairstyle:hair(a)
-    if a.idx in (4,5,6,7):beard(a)
+    if a.high and hairstyle:
+        from 束发 import growth
+        growth(a)
+    else:
+        if hairstyle:hair(a)
+        if a.idx in (4,5,6,7):beard(a)
+
+def qin_cap(a,slot):
+    from 束发 import cap
+    return cap(a,slot)

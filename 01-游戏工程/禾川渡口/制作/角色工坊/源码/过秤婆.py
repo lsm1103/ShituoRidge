@@ -20,7 +20,7 @@ def bird(a):
         return ((w+k+off-.007*eye+.016*ridge)*x,y+(h+k+off)*t+.018*ridge-.017*bump(z,.395,.05)*t*t,z+.0016*sin(3*b+62*v))
     def skin(u,v):
         b=u*tau
-        return tint(mix('4b3029','995548',.588+.202*sin(b)+.121*cos(7*b+v*12)),.912+.119*sin(16*b+3*v)+.071*sin(11*b+7*v)+.082*sin(43*v+3*b))
+        return tint(mix('533a32','956052',.588+.202*sin(b)+.121*cos(7*b+v*12)),.912+.119*sin(16*b+3*v)+.071*sin(11*b+7*v)+.082*sin(43*v+3*b))
     g.grid('Neck',96,65,crown,skin)
     for j in range(239):
         u=r(.0,.51);v=r(.16,.761);rad=r(.001,.0061);p=crown(u,v,-rad*.33)
@@ -28,21 +28,30 @@ def bird(a):
     for s in (-1,1):
         for j in range(13):
             u=(.139+.0146*j) if s>0 else (.361-.0146*j)
-            pts=[crown(u+.011*sin(19*v+j),v,.0011)for v in np.linspace(.211,.731,20)]
-            g.tube('Neck',pts,.00167,tint('9a5440',.67+.34*sin(j)),5)
+            pts=[crown(u+.008*sin(19*v+j),v,.0006)for v in np.linspace(.235+.086*sin(j*9),.65+.073*cos(j*2),20)]
+            g.tube('Neck',pts,[.00024+.00122*sin(pi*k/19)for k in range(20)],tint('905944',.67+.34*sin(j)),5)
         for j in range(73):
             u=r(.027,.238) if s==1 else r(.262,.475)
             v=r(.097,.532);p=crown(u,v,.0005)
             g.strand('Whisker',[p,add(p,(s*.009,r(.012,.024),-.013)),add(p,(s*r(.017,.048),r(.017,.043),r(-.065,-.019)))],r(.00029,.00117),mix('655343','ecceaa',r(.228,.862)),3,3)
-        eye=eyes(g,s,(s*.095,1.515,.335),.679,.027,.0128,'785342','e3ba61','352715',.266,3)
+        eye=eyes(g,s,(s*.095,1.515,.335),.706,.026,.0114,'765246','7d623e','3a2b22',.092,3)
         # 眉峰覆盖在上眼睑外。
-        for j in range(6):
-            g.arc('Neck',[(s*.033,1.516+.004*j,.395),(s*.077,1.536+.004*j,.371),(s*.103,1.556+.0038*j,.341),(s*.122,1.554+.004*j,.296),(s*.133,1.545+.003*j,.246)],.0068-.0004*j,tint('8e503a',.75+.052*j),7,5)
-        for j in range(4):
-            g.arc('Neck',[(s*.064,1.472-.005*j,.358),(s*.093,1.466-.004*j,.342),(s*.124,1.478-.005*j,.307),(s*.141,1.494-.005*j,.271),(s*.13,1.52-.006*j,.229)],.0038,tint('8f5640',.846+.149*cos(j)),7,4)
+        for j in range(5):
+            cr=crv([(s*.037,1.532+.002*j,.38),(s*.077,1.539+.004*j,.373),(s*.105,1.542+.005*j,.34),(s*.124,1.538+.007*j,.311),(s*.134,1.531+.004*j,.271)],8)
+            pts=[add(p,(.0015*sin(k*.6+j),.0025*sin(k*.49+j*.6),.0015*cos(k*.5-j*.5)))for k,p in enumerate(cr)]
+            g.tube('Neck',pts,[.0016+(.0074-.00095*j)*sin(pi*k/(len(pts)-1))**.61 for k,p in enumerate(pts)],tint('825042',.82+.061*j),7)
+        # 眼下两道松弛褶向鼻侧逐渐没入脸颊，避免悬在喙上方。
+        for j in range(3):
+            p=crv([(s*.067,1.483-.004*j,.347),(s*.098,1.481-.006*j,.332),(s*.121,1.486-.005*j,.303),(s*.135,1.499-.005*j,.278),(s*.129,1.518-.003*j,.243)],7)
+            g.tube('Neck',p,[.0002+(.0031-.00053*j)*sin(pi*k/(len(p)-1))**.7 for k in range(len(p))],tint('754537',.93+.084*cos(j)),7)
+        for j in range(96):
+            u=r(.056,.21) if s>0 else r(.29,.445)
+            v=r(.26,.702);w=r(.0013,.0035)
+            p=crown(u,v,.00022)
+            g.ball('Neck',p,(w,w*.92,w*.68),mix('40291d','bd8a63',r(.02,.77)),6,4)
     g=a.part('喙 · 磨旧的角质',5)
     profile=[(0,1.458,.309,.08,.065),(0,1.459,.358,.084,.073),(0,1.45,.411,.068,.062),(0,1.426,.47,.054,.054),(0,1.387,.526,.042,.044),(0,1.343,.571,.028,.037),(0,1.302,.595,.017,.026),(0,1.268,.603,.007,.012),(0,1.254,.602,.0004,.001)]
-    f=beak(g,profile,'684836','bd8d52','301d16')
+    f=beak(g,profile,'554036','ac8257','34251d')
     for s in (1,-1):
         for j in range(27):
             u=r(.021,.339) if s>0 else r(.671,.978)
@@ -54,12 +63,13 @@ def bird(a):
     def throat(u,v,off=0):
         b=u*tau
         x,y,z,w,h=interp(pouch,v)
-        f=.00271*sin(16*b+4*v+.74*cos(25*v))+.00231*cos(13*b-19*v)+.00156*sin(65*v-4*b)+.0016*cos(37*b+19*v)
+        w+=.006*bump(v,.255,.119);x+=.004*sin(6.9*v);z+=.009*bump(v,.28,.11)
+        f=.00247*sin(16*b+5*v+1.19*cos(25*v)+.83*sin(9*b+6*v))+.00126*sin(53*b+17*v)+.00231*cos(13*b-19*v)+.00156*sin(65*v-4*b)+.0016*cos(37*b+19*v)
         return ((w+f+off)*cos(b),y+.005*cos(5*b+v*21),z-(h+f+off)*sin(b))
-    g.grid('Neck',96,78,throat,lambda u,v:tint(mix('702f27','aa5444',.48+.24*cos(4*tau*u+7*v)),.965+.122*sin(16*tau*u+4*v+.74*cos(25*v))+.081*cos(13*tau*u-19*v)+.062*sin(65*v-4*tau*u)))
+    g.grid('Neck',96,78,throat,lambda u,v:tint(mix('5e352e','9a5a46',.48+.24*cos(4*tau*u+7*v)),.965+.122*sin(16*tau*u+4*v+.74*cos(25*v))+.081*cos(13*tau*u-19*v)+.062*sin(65*v-4*tau*u)))
     for j in range(58):
         u=r(0,1);v=r(.13,.68)
-        g.strand('Neck',[throat(u+.004*sin(29*k+j),v+k,.001) for k in np.linspace(0,.213,12)],r(.00085,.00267),mix('5f291f','ac624a',r(.16,.879)),5,2,.21)
+        g.strand('Neck',[throat(u+.004*sin(29*k+j),v+k,.001) for k in np.linspace(0,.213,12)],r(.00085,.00267),mix('5a312b','9e6655',r(.16,.879)),5,2,.21)
     g=a.part('领羽 · 灰背和秃颈',3)
     for j in range(3):
         ruff(a,g,(0,1.434+.041*j,-.026),.201-.017*j,-.136+.094*j,.038-.005*j,62-j*6,('463b34','b8a58a'))
@@ -79,6 +89,28 @@ def bird(a):
             end=(s*(.167+p*.066),1.109+q*.292,.171+.038*q)
             c=mix('2e2520','b9966e',r(.05,.833))
             feather(g,start,mid,end,(1,.24,-.233),r(.012,.034),c,tint(c,.71),j%4==2)
+
+    # 枕后两层灰白的脱绒，长羽沿着驼背往肩后弯，短羽沿颈侧向外长。
+    for s in (-1,1):
+        for j in range(162):
+            k=r(0,1);t=r(0,1);x=.049+.13*k
+            z=.065+.154*t
+            high=1.553+.046*t-.026*k
+            rise=r(.026,.091);dx=r(.033,.09);dip=r(.036,.161)
+            root=(s*x*.61,high-.049,z-.061)
+            mid=(s*(x+.011),high+rise*.48,z+.004)
+            p=(s*(x+dx),high+.025-.105*k-dip*(1-t),z+r(-.076,.026))
+            c=mix('625447','d1c2ab',r(.07,.966)**1.25)
+            feather(g,root,mid,p,(1,.16,.33),r(.006,.021),c,tint(c,.51),j%6==0)
+            for _ in range(3):
+                tip=add(p,(s*r(-.007,.039),r(-.019,.066),r(-.023,.026)))
+                g.strand('Whisker',[root,add(mid,(0,r(-.02,.017),r(-.023,.028))),tip],r(.00036,.0015),tint(c,r(.91,1.28)),3,4,.19)
+        for j in range(240):
+            u=r(0,1);v=r(0,1)
+            root=(s*(.082+.04*u),1.48+.087*v,.152+.09*u)
+            mid=add(root,(s*.039,.042,.022))
+            tip=add(mid,(s*r(.006,.082),r(-.157,-.013),r(-.058,.027)))
+            g.strand('Feather',[root,mid,tip],r(.00051,.0033),mix('615245','ddc5a1',r(.12,.96)),4,4,.13)
 
 def robe_bird(a,slot):
     rich=slot==1
@@ -123,7 +155,7 @@ def scale_apron(a):
             fwd=unit((sin(b*.77),.173,cos(b*.77)))
             down=unit(cross(side,fwd));nrm=unit(cross(down,side))
             def q(u,v,d=0):return add(p,add(m(side,u),add(m(down,v),m(nrm,d))))
-            bronze=mix('77502e','d7a357',a.r(.041,.871))
+            bronze=mix('735339','b08c5d',a.r(.041,.871))
             g.box('Copper',q(0,length*.526),(.045,length-.009,.008),bronze,axes=(side,down,nrm))
             for j in (0,1):
                 center=q(0,.019+j*(length-.039),.005)

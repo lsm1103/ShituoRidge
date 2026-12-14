@@ -31,6 +31,17 @@ def legs(a,pants='665950',cloth='93836d',sandal='866644',shoe=False,bare=False):
             t=b*9+s*3*h+.8*sin(b*4+h*11)
             fold=(sin(t)*.0048+.0018*sin(21*b+h*24)+.0046*cos(74*h+3*b+1.14*cos(4*b))+.0034*sin(h*117-3*cos(b)))*drop
             inside=ss(.2,.86,-s*cos(b));fold*=1-.62*inside
+            if a.high and a.idx in (0,1,3,8,9,15,17):
+                loose=ss(.374,.413,h)*ss(.766,.553,h)
+                gather=ss(.375,.402,h)*ss(.69,.418,h)
+                # 膝下兜住裤脚，侧缝至膝窝的斜褶将多余布量收回绑带上沿。
+                slack=.0213*loose+.0057*gather
+                bas=sin(9*b+.59*cos(3*b)+8*h)+.39*cos(18*b+11*h)+.218*cos(31*b-23*h)
+                draw=.0069*bas*loose+.0063*gather*sin(87*h-3*b+.5*sin(11*b)+1.91*sin(4*b+h*6))
+                draw+=.0034*loose*sin(65*h-2*b+3.167*sin(2*b+22*h))
+                ease=ss(.34,-.58,sin(b)) if a.idx==0 else 1.
+                fold+=(slack+draw)*(1-.696*ss(-.27,.964,-cos(b)))*ease
+                h+=.0062*gather*cos(5*b+1.13*s)*ease
             # 两条独立裤管在裆下共用一条由前至后的弧线，裆上各裁半片。
             # 这样即使抬膝，能看见的仍是裤料的内层。
             orig=(s*(abs(x)+cos(b)*(w+fold)*(1-.086*inside)),h+.009*sin(3*b+.7*s+7*h)*drop,z-(d+fold)*sin(b)-.011*ss(.6,.8,h))
@@ -46,7 +57,7 @@ def legs(a,pants='665950',cloth='93836d',sandal='866644',shoe=False,bare=False):
             end=abs(bend)>pi*.75+1.e-6
             target=(0 if inside else s*w1*cos(t),min(h,Y0) if end else h,.001-(1-inner)*d1*sin(t))
             return lerp(orig,target,cold)
-        n=48 if a.high else 24 if a.iscrowd else 32
+        n=72 if a.high and a.idx in (0,1,3,8,9,15,17) else 48 if a.high else 24 if a.iscrowd else 32
         vlist=len(profile)-1
         start=len(g.verts)
         for iy in range(vlist+1):
@@ -60,6 +71,9 @@ def legs(a,pants='665950',cloth='93836d',sandal='866644',shoe=False,bare=False):
                 k=start+(iy-1)*(n+1)+ix;r1=k+n+1
                 g.tri['Linen'].extend((k,k+1,r1,k+1,r1+1,r1) if s>0 else (k,r1,k+1,k+1,r1,r1+1))
         g.pants_faces=np.asarray(g.tri['Linen'],dtype='i').reshape((-1,3))
+        if a.high and a.idx==0:
+            from 衣褶 import legpatch
+            legpatch(g,s,point,pants)
         for off in (.0,.5):
             g.tube('Linen',[point(off,(.793 if off else .945)*k/42)for k in range(43)],.0019,tint(pants,.71),5)
         g.weight(0,weights)
@@ -136,6 +150,9 @@ def legs(a,pants='665950',cloth='93836d',sandal='866644',shoe=False,bare=False):
                     g.tube('Straw',path,.0043,tint(sandal,r(1,1.31)),5)
             for k in (-1,1):
                 g.arc('Cord',[shoept(k*.035,.015,-.047),shoept(k*.05,.079,.002),shoept(k*.021,.084,.057),shoept(-k*.049,.028,.122),shoept(-k*.051,.014,.138)],.0052,tint(sandal,1.17),6,5)
+            if a.high:
+                from 衣褶 import weave
+                weave(g,top,sole,sandal,s)
         g.weight(0,lambda x,y,z:skinweight(boot,knee,(y-.072)/.054) if y>.072 and z<.062 else skinweight(boot,boot+1,(z-.045)/.082))
 
     # 共用裆片，前后缝端均压在裤身里面。抬膝或下蹲时两条裤管仍有布料相连。
@@ -155,17 +172,24 @@ def panels(a,c,edging,slot,depth):
         def point(u,v,h=0):
             # 正中留一条倒 V 开衩，从前裆转过侧缝。外缘与裤身共用蒙皮。
             phi=(u-.5)*pi
-            cut=.84*ss(.256,1,v)**1.3
+            cut=(.396 if a.high and a.idx in (0,1,8,15) else .84)*ss(.256,1,v)**1.3
             t=phi*(1-.46*cut)
             edges=.041*abs(sin(phi))**6*v**4
             jag=(.008*sin(12*phi)+.004*cos(24*phi+1.2)+.002*sin(49*phi))*v*v
+            if a.high:
+                jag+=(.0042*sin(37*phi+1.4*s)+.0031*cos(71*phi+1.74*s)+.0051*cos(11*phi+1.13*s))*v**3
             y=1.063-(depth+.027*sin(phi)+.014*s)*v+edges+jag
             f=.0044*sin(17*t+v*2)+.003*sin(23*t-v*2)+.002*cos(31*t+8*v)
+            if a.high:
+                f+=.0052*sin(13*t+4*v+s*.11)+.0029*cos(31*t-3*v+.63*sin(4*t))+.00146*cos(55*t+4*v)
             w=.161+.057*ss(.096,.759,v)+.012*sin(pi*v)+f+h
             d=.136+.022*ss(.05,.778,v)+f+h
             x=(w*cos(t)+.018*cut*abs(sin(t))**3)
             return (s*x,y,.003+d*sin(t))
         g.grid('Linen',52 if a.high else 38,31 if a.high else 19,point,lambda u,v:tint(c,(.76+.22*sin(pi*v)+.06*sin(17*pi*u+1.97*v))*(1-.123*ss(.82,1,v))),(1.46,depth*3))
+        if a.high and a.idx==0:
+            from 衣褶 import patchwork
+            patchwork(g,point,'67594a','b49e7f',56+s,(.667 if s==1 else .742,.65 if s==1 else .453),(.163,.188),s*.19)
         for end in (0,1):
             g.tube('Linen',[point(end,v,.001)for v in np.linspace(0,1,27)],.0024,tint(edging,.69),5)
         for v in (.963,.993):
@@ -208,6 +232,10 @@ def skirts(a,c='3c454a',edging='917153',slot=0,depth=.30,wide=.0,rich=False):
 def sash(a,c='604535',edge='957458',slot=0,anchor=-1,rich=False):
     g=a.part('束腰 · 压褶与布结',1,slot)
     side=anchor
+    if a.high and a.idx in (0,1,15):
+        from 衣褶 import belt
+        belt(a,g,c,edge,side)
+        return
     for i in range(4):
         def f(u,v):
             b=tau*u;w=.186+.0025*i+.0045*sin(b*9+1.3)+.003*sin(pi*v)

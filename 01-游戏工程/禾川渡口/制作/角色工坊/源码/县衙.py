@@ -6,6 +6,9 @@ from 面相 import human
 from 船头 import straw
 
 def cap(a,mode,slot=0):
+    if mode==4 and a.high:
+        from 面相 import qin_cap
+        return qin_cap(a,slot)
     merchant=mode==5
     main={4:'292829',5:'523925',6:'1d1c23'}[mode]
     trim={4:'55504a',5:'c09653',6:'3b3738'}[mode]
@@ -146,16 +149,16 @@ def badge(a,body,slot=1):
 
 def invoice(a):
     human(a);cap(a,4)
+    a.dice.seed(3412187)
     legs(a,'493e37','554335',shoe=True)
-    joint(a,1,(.289,1.153,.111),(.153,1.182,.353),(-.87,.046,.551),(-.589,.09,-.905))
-    joint(a,-1,(-.306,1.163,.142),(-.35,.93,.289),(.17,-.98,.181),(1,.09,-.146))
-    a.paperhand=1;arms(a,'a66d4d',holds=(1,),stain='a33020')
-    for slot,colors in [(1,('303a4c','474548','978069')),(2,('292e36','484648','817364'))]:
-        robe(a,slot,colors,.003,False,.261,.021)
-        for side in (-1,1):layers(a,side,slot,colors,False,False,.074,.081)
-    waist(a,0,'4c3428','8d6e4b',dec='皮绳');pouch(a,0,(-.173,.982,.15),'614c34',.716)
-    ledger(a,0)
-    straw(a,2,'8c6a43',.797)
+    import 秦录
+    秦录.take(a)
+    for slot in (1,2):秦录.outfit(a,slot)
+    秦录.clipped(a);秦录.heel(a)
+    pouch(a,0,(-.157,1.005,-.114),'41302c',.646)
+    秦录.page(a)
+    straw(a,2,'8c6a43',1.032)
+    秦录.align(a)
     return a
 
 def salt(a):

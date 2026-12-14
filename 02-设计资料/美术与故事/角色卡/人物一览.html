@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物一览 · 狮驼岭 · 第九声</title>
+<style>
+:root{color-scheme:light;--ink:#302720;--sep:#cfc3af;--accent:#943923;--paper:#f5f0e6;--muted:#786653}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+h1,h2,p,figure{margin:0}h1,h2,.seal,figcaption,.name{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:6px 13px;border-radius:5px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ba653e;outline-offset:3px}
+button:hover,select:hover{background:#e6dccc}button[aria-pressed=true]{background:var(--ink);color:#fff8eb}
+.wrap{max-width:1380px;width:94%;margin:0 auto 36px}
+header,.row,.mark,.pages,.tools,.links,.bar,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.bar{justify-content:space-between}header{padding:24px 0 20px;border-bottom:1px solid var(--sep)}
+.seal{background:var(--accent);color:#fff2dc;display:grid;place-content:center;font-size:28px;height:45px;width:43px;border:3px double var(--paper);transform:rotate(-3deg);border-radius:6px}
+h1{font-size:30px;line-height:1.16;letter-spacing:.08em}.sub{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+header a,header .count{font-size:14px}.count{color:var(--muted)}.row{margin:16px 0}
+.tabs{gap:3px}.modes{padding:2px;border:1px solid var(--sep);border-radius:7px}.modes button{padding:4px 12px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:17px 14px}
+.card{display:block;padding:0;overflow:hidden;text-align:left;min-width:0;border-radius:7px;background:#fffaf0;box-shadow:0 0 0 1px #4936241f}
+.card:hover{background:#fffaf0;box-shadow:0 0 0 2px var(--accent),0 6px 16px #6b4c3912}
+.photo{display:block;position:relative;background:#887873;overflow:hidden;aspect-ratio:1.1}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 39%}
+#grid[data-mode=全身] .photo{aspect-ratio:2/3}
+#grid[data-mode=面部] .photo{aspect-ratio:1.06}
+.num{position:absolute;top:8px;left:10px;font:13px/1.3 Georgia,serif;color:#fff3de;letter-spacing:.08em;text-shadow:0 1px 3px #412b23}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 11px;line-height:1.24}
+.name{font-size:18px;font-weight:600;white-space:nowrap}.kind{font-size:12px;color:var(--muted);white-space:nowrap}
+footer{color:var(--muted);padding:18px 0;font-size:13px}
+dialog{color:var(--ink);background:var(--paper);border:none;width:min(1100px,97vw);max-width:none;max-height:96dvh;padding:0;border-radius:12px;box-shadow:0 24px 90px #10070166}
+dialog::backdrop{background:#201a16c9}body:has(dialog[open]){overflow:hidden}
+.in{padding:15px 20px 13px}h2{font-size:24px;letter-spacing:.05em}
+.pages{gap:5px}.pages button,.close{border:1px solid var(--sep);padding:5px 12px}.close{font-size:22px;line-height:1.16;margin-left:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+figure{position:relative;min-width:0;border-radius:6px;overflow:hidden;background:#877772}
+figure a{display:flex;align-items:center;justify-content:center;height:min(54dvh,575px);cursor:zoom-in}
+figure img,figure a>svg{width:100%;height:100%;display:block;object-fit:contain}
+figcaption{position:absolute;top:0;left:0;padding:4px 11px;font-size:14px;background:#2c211cc4;color:#fff7e4;pointer-events:none}
+.tools{justify-content:space-between;margin:12px 0;gap:8px}.tools button{padding:5px 10px}.tools select{background:#ebe1d1;border:1px solid var(--sep);max-width:100%}
+#note{font-size:14px}.links{justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
+#strip{width:100%;display:block;margin-top:10px;overflow:hidden;border-radius:4px;background:#887b73}
+details{margin-top:12px;border-top:1px solid var(--sep);padding-top:9px}summary{cursor:pointer;color:var(--accent)}
+#story{margin:12px 0 2px}#story p{margin-bottom:6px}#story strong{color:var(--muted);font-weight:500;margin-right:1em}
+@media(max-width:1120px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:940px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.caption{padding:9px}.name{font-size:16px}}
+@media(max-width:740px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}.caption{padding:8px}.kind{font-size:11px}.in{padding:12px}.links span{display:none}figure a{height:47dvh}}
+@media(max-width:560px){header{padding:16px 0 13px}.row{margin:12px 0}header .count{display:none}h1{font-size:26px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{gap:6px}.tabs button{padding:5px 8px;font-size:14px}.modes button{padding:4px 7px;font-size:13px}.bar{gap:6px}.bar h2{font-size:21px}.pages button{padding:5px 9px}.pages .close{margin-left:0}.pair{gap:4px}figure a{height:min(72vw,42dvh)}figcaption{font-size:11px;padding:3px 7px}.key{display:none}#note{font-size:13px}.tools{margin:8px 0}.tools select{font-size:14px}.caption{gap:2px}.name{font-size:15px}.in{padding:10px}.sub{font-size:11px}}
+.card.long .kind{display:none}.card.long .name{font-size:clamp(14px,1.2vw,16px)}
+@media(max-width:355px){.kind{display:none}}
+</style></head><body>
+<div class="wrap">
+<header><div class="mark"><span class="seal">九</span><div><div class="sub">狮驼岭　·　第九声</div><h1>人物一览</h1></div></div>
+<div class="mark"><span class="count" id="count"></span><a href="角色册.html">原画册 ↗</a><a id="studio">角色工坊 ↗</a></div></header>
+<div class="row"><nav class="tabs" id="filter" aria-label="人物分类"></nav><div class="tabs modes" id="modes" aria-label="缩略图视角"></div></div>
+<main id="grid"></main>
+<footer>点选人物，对照原画和模型。<span class="key">用 ← → 翻看人物，按退出键返回一览。</span>　<a href="../../../01-游戏工程/禾川渡口/制作/角色工坊/查看/原画对照.html#照面">双人镜头 ↗</a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="who"><div class="in">
+<div class="bar"><div class="mark"><h2 id="who"></h2><span id="position" class="count"></span></div>
+<div class="pages"><button id="prev" aria-label="上一个人物">← 上一个</button><button id="next" aria-label="下一个人物">下一个 →</button><button id="close" class="close" aria-label="关闭">×</button></div></div>
+<div class="tools"><nav id="views" class="tabs" aria-label="对照角度"></nav><select id="suits" aria-label="模型装束"></select></div>
+<div class="pair">
+<figure><a id="source" target="_blank" title="查看整张原画"></a><figcaption id="origin"></figcaption></figure>
+<figure><a id="render" target="_blank" title="放大查看模型实渲"><img id="shot" alt=""></a><figcaption id="out"></figcaption></figure>
+</div>
+<p id="note"></p>
+<div class="links"><span>点图打开原尺寸文件</span><a id="bio">人物小传</a><a id="all">完整对照</a><a id="live">三维转台</a><a id="blend">模型源文件</a></div>
+<details id="more"><summary>展开整行原画和人物小传</summary><a id="sheet" target="_blank"></a><div id="story"></div></details>
+</div></dialog>
+<script src="../../../01-游戏工程/禾川渡口/制作/角色工坊/查看/名录.js"></script>
+<script>
+'use strict';
+const root='../../../01-游戏工程/禾川渡口/制作/角色工坊/';
+const id=k=>document.getElementById(k),viewer=id('viewer'),grid=id('grid');
+const file=(p,name)=>root+'实渲/'+p.name+'·'+name+'.png';
+const letters='甲乙丙丁戊己庚辛壬癸';
+const cut=[
+ [0,216,376,528,715,990,1254],[0,206,384,544,716,994,1254],[0,194,348,507,700,986,1254],
+ [0,222,421,624,833,1091,1254],[0,218,423,630,843,1094,1254],[0,211,424,609,816,1066,1254],
+ [0,211,355,539,724,987,1254],[0,204,370,552,732,980,1254],[0,203,371,539,720,975,1254],
+ [0,200,369,553,772,1062,1254],[0,214,381,567,773,1062,1254],[0,203,390,573,777,1050,1254],
+ [0,221,393,604,807,1060,1254],[0,222,399,596,799,1057,1254],[0,224,404,602,810,1063,1254],
+ [0,189,354,533,726,1006,1254],[0,191,356,536,728,1009,1254],[0,197,380,561,750,1029,1254]
+];
+const type=p=>p.type.endsWith('群')?'群演':p.type;
+const catalog={半身:'半身21',全身:'全身31',面部:'脸24'};
+let filter='全部',mode='半身',people=名录,current=0,view='正面',suit=0;
+function tabs(el,values,chosen,click){
+ el.replaceChildren(...values.map(label=>{
+   const button=document.createElement('button');button.textContent=label;
+   button.setAttribute('aria-pressed',String(chosen===label));button.onclick=()=>click(label);return button
+ }))
+}
+function gallery(){
+ people=名录.filter(p=>filter==='全部'||filter===type(p));
+ tabs(id('filter'),['全部','人','妖','群演'],filter,x=>{filter=x;gallery()});
+ tabs(id('modes'),Object.keys(catalog),mode,x=>{mode=x;gallery()});
+ id('count').textContent=people.length+' 组模型　'+people.reduce((v,p)=>v+p.suits.length,0)+' 套造型';
+ grid.dataset.mode=mode;
+ grid.replaceChildren(...people.map((p,i)=>{
+   const b=document.createElement('button');b.className='card'+(p.name.length>5?' long':'');b.setAttribute('aria-label','对照原画和模型　'+p.name);
+   b.innerHTML='<span class="photo"><img decoding="async" src="'+file(p,catalog[mode])+'" alt="'+p.name+mode+'"><span class="num">'+String(p.idx+1).padStart(2,'0')+'</span></span><span class="caption"><span class="name">'+p.name+'</span><span class="kind">'+type(p)+' · '+p.suits.length+'套</span></span>';
+   b.onclick=()=>{view=mode==='面部'?'面部':'正面';suit=0;openAt(i)};return b
+ }))
+}
+function imageOf(p,part){
+ const [sheet,y,h]=p.art,range=cut[p.cid],x=part===-1?0:range[part],w=part===-1?1254:range[part+1]-x;
+ return '<svg '+(part===-1?'id="strip" ':'')+'role="img" aria-label="'+p.name+'原画" viewBox="0 0 '+w+' '+h+'"><svg width="'+w+'" height="'+h+'" style="overflow:hidden"><image x="'+(-x)+'" y="'+(-y)+'" href="'+sheet+'" width="1254" height="1254"/></svg></svg>'
+}
+function compare(){
+ const p=people[current],pref=suit?letters[suit]:'';
+ const options={'正面':['全身0',0],'侧面':['全身90',1],'背面':['全身180',2],'侧前':['全身'+(suit?'-29':'31'),3],'半身':['半身'+(suit?'-22':'21'),4],'手部':['手'+(suit?'25':'17'),5]};
+ if(!suit)options['面部']=['脸24',4];
+ if(suit<2)options['脚部']=['脚38',5];
+ if(p.idx<2){
+   options[p.idx?'扯袖':'举铃']=['动手17',5];
+   if(!suit){
+     options['动作半身']=['动半身25',4];options[p.idx?'挥手':'迈步']=['换全身23',0];
+     if(!p.idx)options['步态']=['换脚38',5]
+   }
+ }
+ if(!(view in options))view='正面';
+ tabs(id('views'),Object.keys(options),view,t=>{view=t;compare()});
+ const [stem,part]=options[view],src=file(p,pref+stem);
+ id('source').innerHTML=imageOf(p,part);id('source').href=p.art[0];
+ id('origin').textContent='原画 · '+['正面','侧面','背面','变装','面部','配饰'][part];
+ id('render').href=src;id('shot').src=src;id('shot').alt=p.name+' '+p.suits[suit]+view;
+ id('out').textContent='实渲 · '+p.suits[suit];id('note').textContent=p.note
+}
+function openAt(i){
+ current=(i+people.length)%people.length;
+ const p=people[current];suit=Math.min(suit,p.suits.length-1);
+ id('who').textContent=p.name;id('position').textContent=(current+1)+' / '+people.length;
+ id('suits').replaceChildren(...p.suits.map((s,k)=>new Option(letters[k]+'　'+s,k)));
+ id('suits').value=String(suit);id('bio').href=p.name+'.html';id('blend').href=root+'模型/'+p.name+'.blend';
+ id('all').href=root+'查看/原画对照.html#'+p.name;id('live').href=root+'查看/角色工坊.html#'+p.name;
+ id('sheet').href=p.art[0];id('sheet').innerHTML=imageOf(p,-1);
+ id('story').innerHTML='<p><strong>小传</strong>'+p.bio+'</p><p><strong>相貌</strong>'+p.look+'</p><p><strong>衣装</strong>'+p.dress+'</p>';
+ compare();if(!viewer.open)viewer.showModal();viewer.scrollTop=0
+}
+id('suits').onchange=e=>{suit=Number(e.target.value);if(suit&&view==='面部')view='半身';compare()};
+id('prev').onclick=()=>openAt(current-1);id('next').onclick=()=>openAt(current+1);
+id('close').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();openAt(current+(e.key==='ArrowRight'?1:-1))}});
+id('studio').href=root+'查看/角色工坊.html';
+gallery();
+const initial=名录.findIndex(p=>p.name===decodeURIComponent(location.hash.slice(1)));
+if(initial>=0)openAt(initial);
+</script></body></html>

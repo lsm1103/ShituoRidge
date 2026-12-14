@@ -4,6 +4,9 @@ from 下装 import legs,sash
 from 短衣 import blouse
 from 面相 import human
 def kerchief(a,primary='803326',edge='bf7255',slot=0):
+    if a.high and a.idx==3:
+        from 发绺 import wrap
+        return wrap(a,slot)
     r=a.r
     g=a.part('头巾 · 布褶和竹簪',5,slot)
     def crown(u,v):
@@ -48,6 +51,9 @@ def kerchief(a,primary='803326',edge='bf7255',slot=0):
             pts=[(s*x,1.684,.112),(s*(x+.008),1.645,.14-f),(s*(x+.013),1.61,.137-f*2),(s*(x+.027),1.575,.115-f),(s*(x+.019),1.578-r(.01,.081),.117-1.8*f)]
             g.strand('Hair',pts,r(.00015,.00054),mix('1d1918','655646',r(.02,.67)),3,2)
 def straw(a,slot=2,c='927244',length=.694):
+    if a.high and a.idx==3:
+        from 渡船 import raincoat
+        return raincoat(a,slot)
     g=a.part('蓑衣 · 草骨与雨丝',3,slot)
     r=a.r
     # 领窄尾宽，胸前留出操作灯和船篙的开口。
@@ -137,9 +143,19 @@ def make(a):
     human(a);kerchief(a)
     legs(a,'514638','806949')
     for slot,colors in [(1,('87644f','704633','ab8763')),(2,('5c4940','674536','ab8869'))]:
+        if a.high:
+            colors=('8b7864','675546','ab936d') if slot==1 else ('61564b','53483c','957e5e')
         blouse(a,*colors,slot=slot,wet=slot==2)
-        shell(a,slot,'514139' if slot==1 else '463933','785d43','3a3230',[(.339,.268,.187,-.009),(.519,.245,.177,.0),(.769,.221,.173,.008),(1.059,.16,.121,.012)],'围裳 · 泥脚',False,.009,.047,.0118,emb=False)
+        skirt=shell(a,slot,'514139' if slot==1 else '463933','785d43','3a3230',[(.339,.268,.187,-.009),(.519,.245,.177,.0),(.769,.221,.173,.008),(1.059,.16,.121,.012)],'围裳 · 泥脚',False,.009,.047,.0118,emb=False)
+        if a.high:
+            from 渡船 import overskirt
+            overskirt(a,slot,skirt,colors)
     waist(a,0,'5b3d32','8a664c',-.019,False,1.045,'绳结')
+    if a.high:
+        from 渡船 import boatwoman
+        boatwoman(a,lantern)
+        straw(a)
+        return a
     joint(a,1,(.3,1.137,.089),(.351,1.006,.295),(-.096,-.89,.418),(-.902,.007,-.29))
     joint(a,-1,(-.281,1.126,.018),(-.303,.898,.112),(.231,-.964,.106),(.968,.161,-.134))
     arms(a,'a46b4d',.967,holds=(1,))

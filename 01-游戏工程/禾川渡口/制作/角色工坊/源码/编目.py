@@ -38,9 +38,9 @@ def compile_index():
     order=[t.split('|')for t in (card/'名册.txt').read_text().splitlines() if '|' in t]
     stories={name:[i,typ,bio,look,dress]for i,(name,typ,bio,look,dress) in enumerate(order)}
     titles=['背盐脚夫','修堤领工','粮秣管事','夜渡船工','户帖经手人','盐商','县丞','书吏','年轻船工','巡山小妖','驮队管事','验席侍从','大王','二王','三王','河工与船工','渡口乡亲','搬运与巡山']
-    notes=['一只手收指提铃，另一只手停在背带外。转到背面可看篓口的棉绳和负盐时的扎口。','扯袖时用左手找到右上臂的蓝补丁。水牢的衣料更暗，湿发贴下额头。','喉囊和四层铜牌各有独立骨骼，右手提着二十七颗檀珠。磨坊里把宽袖翻起。','左手留空，右手提盘缆。夜航改提油纸灯，肩头盖短蓑，肘后开衩。']
+    notes=['一只手收指提铃，另一只手停在背带外。转到背面可看篓口的棉绳和负盐时的扎口。','扯袖时用左手找到右上臂的蓝补丁。水牢的衣料更暗，湿发贴下额头。','喉囊和四层铜牌各有独立骨骼，右手提着二十七颗檀珠。磨坊里把宽袖翻起。','常装双臂垂在裙侧，手指松开。夜航换长蓑，右肘前抬，手指环住灯梁。']
     notes.extend([
-        '拇指抵住折帖背面，食指和中指压住正面。指腹沾有朱砂，夜访时在差袍上加蓑衣。',
+        '两手各捏户帖一侧，指腹沾有朱砂。左襟压住里领，铜铃从腰带垂下。夜访在差袍外加蓑衣。',
         '宴席上戴玉带，盐号铜符挂在腰边。到仓里换褐衣，身侧带扎口盐袋。',
         '右手执笔，白鹭胸补和腰间玉佩各自成件。私访时卷袖收起胸补。',
         '指尖沾墨。销账时捏着线订底册，披上罩衫后手中只留一张折帖。',
@@ -61,7 +61,8 @@ def compile_index():
         if not fn.is_file() or not (web/'转台'/(name+'.js')).exists():continue
         meta=json.loads(fn.read_text())
         index,typ,bio,look,dress=stories[name]
-        rows.append(dict(idx=i,cid=index,name=name,type=typ,bio=bio,look=look,dress=dress,title=titles[i],note=notes[i],
+        ref=re.search(r'<svg viewBox="0 (\d+) 1254 (\d+)".*?<image href="(图\d+\.png)"',(card/(name+'.html')).read_text())
+        rows.append(dict(idx=i,cid=index,art=[ref[3],int(ref[1]),int(ref[2])],name=name,type=typ,bio=bio,look=look,dress=dress,title=titles[i],note=notes[i],
             suits=meta['装束'],frames=meta['帧'],bones=meta['骨'],verts=meta['网格'],pieces=meta['部件'],extras=[t for t in ('乙手25','脚38','乙动手17','换脚38','乙脚38') if (LAB/'实渲'/(name+'·'+t+'.png')).is_file()]))
     dest=web/'名录.js'
     dest.write_text('const 名录='+json.dumps(rows,ensure_ascii=False,indent=1)+';\nconst 复核='+json.dumps(measurements(),ensure_ascii=False,indent=1)+';\n')
@@ -74,14 +75,16 @@ def connect(rows):
     for path in [page]+[card/(name+'.html')for name in names]:
         original=path.read_text()
         s=re.sub(r'<a data-model="1"[^>]*>查看模型</a>　','',original)
+        s=re.sub(r'<a data-overview="1"[^>]*>人物一览</a>　','',s)
         s=re.sub(r'<p data-studio="1">.*?</p>','',s)
+        s=re.sub(r'<a data-proof="1"[^>]*>对照原画</a>　','',s)
         def link(m):
             name=m.group(1)
             if name not in known:return m[0]
-            return '<a data-model="1" href="'+prefix+'#'+name+'">查看模型</a>　'+m[0]
+            return '<a data-overview="1" href="人物一览.html">人物一览</a>　<a data-model="1" href="'+prefix+'#'+name+'">查看模型</a>　<a data-proof="1" href="'+prefix.replace('角色工坊.html','原画对照.html')+'#'+name+'">对照原画</a>　'+m[0]
         s=re.sub(r'<a href="([^"/]+)\.html">单卡</a>',link,s)
         if path==page:
-            s=s.replace('<nav>','<p data-studio="1"><a href="'+prefix+'"><b>打开角色工坊　↗</b></a>　'+str(len(rows))+' 份模型，'+str(sum(len(row['suits']) for row in rows))+' 套造型。可查看换装、手部近景、三视图与三维转台。</p><nav>',1)
+            s=s.replace('<nav>','<p data-studio="1"><a href="人物一览.html"><b>人物一览　↗</b></a>　<a href="'+prefix+'"><b>打开角色工坊　↗</b></a>　'+str(len(rows))+' 份模型，'+str(sum(len(row['suits']) for row in rows))+' 套造型。可查看换装、手部近景、三视图与三维转台。</p><nav>',1)
         if s!=original:path.write_text(s)
 if __name__=='__main__':
     people=compile_index()

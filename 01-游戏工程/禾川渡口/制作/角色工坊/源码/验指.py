@@ -29,7 +29,7 @@ def measure(inspect,a,g):
     for j,(one,two) in enumerate(pairs):
         where=np.flatnonzero(hits[:,j])
         if len(where)>0:notes.append(labels[one]+'×'+labels[two]+f' 共 {len(where)} 次，范围 {where.min()} 至 {where.max()}，峰值 {hits[where,j].max()}')
-    row='　'.join([a.name,g.name[0]+'手','制作' if a.high else '实机',str(len(times)),'、'.join(notes) or '通过'])
+    row='　'.join([a.name,g.name[0]+'手'+('（提灯）' if '提灯' in g.name else ''),'制作' if a.high else '实机',str(len(times)),'、'.join(notes) or '通过'])
     print(row,flush=True)
     return row
 def run():
@@ -41,7 +41,7 @@ def run():
         inspect.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_void_p];inspect.restype=None
         def hands(a):
             result=[measure(inspect,a,g) for g in a.parts if hasattr(g,'fingers')]
-            assert len(result)==2
+            assert len(result)==(3 if a.name=='阿蓠' and a.high else 2)
             rows.extend(result)
         for idx in range(18):hands(create(idx))
         for i in range(2):hands(create(i,False))

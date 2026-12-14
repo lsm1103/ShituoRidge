@@ -4,6 +4,7 @@ from mathutils import Matrix,Vector,Quaternion
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from 角色库 import *
+import 织物
 from 实测 import frames, TEST
 args=sys.argv[sys.argv.index('--')+1:]
 materials={}
@@ -75,7 +76,7 @@ def pigment(key):
             mult.inputs[1].default_value=6 if brocade else 4.31
             lk.new(tone.outputs[0],mult.inputs[0])
             tex=node('MixRGB',-285,-1100);tex.blend_type='MULTIPLY'
-            tex.inputs[0].default_value=.71 if brocade else .895
+            tex.inputs[0].default_value=.71 if brocade else .598
             lk.new(cr,tex.inputs[1]);lk.new(mult.outputs[0],tex.inputs[2]);cr=tex.outputs[0]
             if brocade:
                 deco=node('MixRGB',-113,-870);deco.blend_type='ADD';deco.inputs[0].default_value=.582
@@ -91,7 +92,7 @@ def pigment(key):
     if skin:
         bs.inputs['Subsurface Weight'].default_value=.074
         bs.inputs['Subsurface Scale'].default_value=.004
-        rough=.516
+        rough=.602 if key in ('Skin','Neck') else .553
     if hair:rough=.553;bs.inputs['Sheen Weight'].default_value=.103
     if glass:rough=.164 if key not in ['Nail','Onyx'] else .36
     if key=='Eye' and globals().get('role_idx',0) not in (0,2):
@@ -103,6 +104,15 @@ def pigment(key):
         lk.new(cr,bs.inputs['Emission Color']);bs.inputs['Emission Strength'].default_value=1.77 if key=='Glint' else 3.2
     bs.inputs['Roughness'].default_value=rough
     bs.inputs['Metallic'].default_value=metal
+    if key in ('Hair','Mane','Brow','Whisker','Lid','Feather','InnerEar','Fur'):
+        bs.inputs['Specular IOR Level'].default_value=.155
+        bs.inputs['Sheen Weight'].default_value=.036
+        bs.inputs['Roughness'].default_value=.599
+    if 'tc' in locals():
+        frozen=node('Attribute',-2070,-245);frozen.attribute_name='裁片坐标'
+        for ln in list(tc.outputs['Object'].links):lk.new(frozen.outputs['Vector'],ln.to_socket)
+        织物.finish(mat,bs,key,cr,frozen.outputs['Vector'])
+        织物.beasts(mat,bs,key,role_idx,frozen.outputs['Vector'])
     mat['类别']=key
     materials[key]=mat
     return mat
@@ -134,7 +144,8 @@ def armature(a,col):
         if parents[i]>=0:b.parent=bones[parents[i]]
         b.use_deform=True;bones.append(b)
     bpy.ops.object.mode_set(mode='OBJECT');arm.display_type='STICK'
-    o.scale=(a.scale,)*3
+    width,depth={0:(.902,.959),1:(.893,.945),3:(.902,.95),4:(.957,.97),7:(.925,.948),8:(.936,.954),11:(.914,.943),15:(.924,.944),16:(.935,.975)}.get(a.idx,(1.,1.))
+    o.scale=(a.scale*width,a.scale*depth,a.scale)
     o.rotation_mode='QUATERNION'
     o['身份']=a.name;o['换装']='在大纲视图保持〇开启，再任选一套衣装，打开它的显示器与相机。'
     return o,rest,labels,parents
@@ -192,7 +203,11 @@ def mesh(part,arm,labels,col):
         bm.to_mesh(data);bm.free();data.update()
     o.parent=arm
     mod=o.modifiers.new('蒙皮','ARMATURE');mod.object=arm
+    uvrest=data.attributes.new('裁片坐标','FLOAT_VECTOR','POINT')
+    xyz=np.empty(len(data.vertices)*3,'f');data.vertices.foreach_get('co',xyz)
+    uvrest.data.foreach_set('vector',xyz)
     o['装束']=part.slot
+    织物.apply(o)
     return o
 def pose(arm,rest,labels,parents,matrices):
     dst=[];editor=[arm.data.bones[k].matrix_local.copy() for k in labels]
@@ -221,21 +236,35 @@ def aim(o,pt):
     o.rotation_euler=(Vector(pt)-o.location).to_track_quat('-Z','Y').to_euler()
 def studio(a,col):
     scene.render.engine='CYCLES'
+    if '金属' in args:
+        prefs=bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type='METAL';prefs.get_devices()
+        for d in prefs.devices:d.use=d.type=='METAL'
+        scene.cycles.device='GPU'
     scene.cycles.samples=12;scene.cycles.max_bounces=4;scene.cycles.diffuse_bounces=2
     scene.cycles.use_denoising=True
+    scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.042
+    scene.cycles.adaptive_min_samples=4
+    scene.render.use_persistent_data=True
+    scene.render.image_settings.color_mode='RGB'
+    scene.render.filter_size=1.09
+    scene.cycles.seed=391
     scene.world=bpy.data.worlds.new('湖蓝天光')
-    nd,l=nodes(scene.world);nd['Background'].inputs['Color'].default_value=(.18,.244,.305,1);nd['Background'].inputs['Strength'].default_value=.53
+    nd,l=nodes(scene.world);nd['Background'].inputs['Color'].default_value=(.275,.277,.3,1);nd['Background'].inputs['Strength'].default_value=.348
     scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast'
-    scene.view_settings.exposure=-.18
+    scene.view_settings.exposure=-.26
     scale=a.scale
-    for name,pos,power,size,hue in [('窗光',(2.35,2.12,3.32),209,1.81,(1,.846,.724)),('漫反射',(-1.81,2.32,1.95),62,2.82,(.708,.845,1)),('檐后轮廓',(-.73,-1.55,2.94),318,1.06,(1,.794,.552)),('冷光',(1.47,-1.07,1.78),89,1.28,(.578,.742,1))]:
+    for name,pos,power,size,hue in [('窗光',(1.93,2.16,3.48),254,1.41,(1,.911,.827)),('漫反射',(-1.86,2.63,1.59),49,2.82,(.828,.848,1)),('檐后轮廓',(1.49,-1.23,2.81),267,1.14,(1,.85,.715)),('冷光',(-1.68,-1.14,2.14),66,1.52,(.734,.811,1))]:
         lamp=bpy.data.lights.new(name,'AREA');lamp.shape='DISK';lamp.size=size*scale;lamp.color=hue;lamp.energy=power*scale**2
         o=obj(name,lamp,col);o.location=Vector(pos)*scale;aim(o,Vector((0,0,1.21))*scale)
     data=bpy.data.meshes.new('弧幕')
     outline=[(8,0),(-1.4,0)]+[(-1.4-1.47*sin(t),1.47*(1-cos(t))) for t in np.linspace(.02,pi/2,20)]+[(-2.87,8)]
     data.from_pydata([(x*scale,y*scale,z*scale-.001)for y,z in outline for x in (-14,14)],[],[(i,i+2,i+3,i+1)for i in range(0,len(outline)*2-2,2)])
     floor=obj('染灰素纸 · 弧形背景',data,col);floor.name="影棚弧幕";mat=bpy.data.materials.new('茶灰');nd,lk=nodes(mat);bs=nd.get('Principled BSDF')
-    bs.inputs['Base Color'].default_value=(.072,.071,.069,1);bs.inputs['Roughness'].default_value=.87
+    bs.inputs['Base Color'].default_value=(.074,.058,.055,1);bs.inputs['Roughness'].default_value=.87
+    bs.inputs['Emission Color'].default_value=(.143,.124,.127,1)
+    bs.inputs['Emission Strength'].default_value=.846
+    bs.inputs['Specular IOR Level'].default_value=.05
     data.materials.append(mat)
     cam=bpy.data.cameras.new('镜头');o=obj('定妆机位',cam,col);scene.camera=o;cam.clip_start=.012
     scene.render.resolution_percentage=100
@@ -246,20 +275,21 @@ def frame(a,cam,kind,angle,width,height):
     scene.render.resolution_x=width;scene.render.resolution_y=height
     h=max(max(p[1] for p in g.verts)for g in a.parts if a.idx>=15 or g.slot!=2)
     if a.idx==15:h=max(h,2.079)
-    focus={'脸':(a.eye[1]+.012,a.eye[2]-.031,.686 if a.idx==0 else .547),'半身':(1.365,.062,1.39),'手':(1.23,.222,.684),'脚':(.311,.01,.81),'全身':(h*.505,.014,h*1.114)}[kind]
+    focus={'脸':(a.eye[1]+.012,a.eye[2]-.031,.686 if a.idx==0 else .547),'半身':(1.365,.062,1.39),'手':(1.23,.222,.684),'脚':(.311,.01,.81),'全身':(h*.5025,.014,h*1.083)}[kind]
     y,z,span=focus
     theta=radians(angle)
     bpy.data.objects["影棚弧幕"].rotation_euler[2]=-theta
     x=.008 if kind!='手' else .127
     if kind=='脸':
-        if a.idx==2:y,z,span=1.409,.306,.734
+        if a.idx==2:y,z,span=1.412,.306,.677
+        elif a.idx in (1,3,4,5,7,8):span=.482
         elif a.idx in (12,13,14):span=.976;y-=.063
         elif a.idx==11:span=.83;y+=.083
         elif a.idx in (9,10,17):span=.682
     if a.idx==11 and kind=='半身':y,span=1.439,1.51
     if a.idx==2 and kind=='半身':y,z,span=1.19,.209,1.146
     if kind=='手' and a.idx>=2 and hasattr(a,'arms'):
-        p=a.arms[1][3]()
+        p=(a.lantern_arm if a.idx==3 and getattr(a,"灯下",False) and hasattr(a,"lantern_arm") else a.arms[1])[3]()
         x,y,z,span=p[0]*.766,p[1]-.058,p[2],.65
     if kind=='手' and a.idx<2 and not getattr(a,'active_hand',False):
         skel=bpy.data.objects[a.name]
@@ -268,9 +298,10 @@ def frame(a,cam,kind,angle,width,height):
         palm=bone.matrix@wrist.inverted()@(wrist.translation+Vector((.2835,.7422,-.6073))*.087+Vector((-.721,-.2524,-.645))*.012)
         x,z,y=palm
         span=.414
-    dist=span*2.97
+    if kind=='手' and a.idx==4:x,y,z,span=0,1.113,.313,.612
+    dist=span*2.52
     if kind in ('半身','脸','手'):span*=.897 if width/height>1.29 else 1.
-    target=Vector((x,z,y))*a.scale
+    target=Vector((x,z,y))*bpy.data.objects[a.name].scale
     loc=Vector((sin(theta)*dist,cos(theta)*dist,dist*(.031 if kind=='全身' else .063)))
     cam.location=target+loc*a.scale;cam.data.type='PERSP';cam.data.lens=36*dist/span*min(1,height/width)
     if kind=='全身':
@@ -278,6 +309,10 @@ def frame(a,cam,kind,angle,width,height):
     aim(cam,target)
 def render(path,samples):
     scene.cycles.samples=samples
+    # 备用造型和全身图的大块幕布尽早停止采样，保留眼睛和手指的采样上限。
+    if role_idx>=5:
+        scene.cycles.adaptive_threshold=.062 if scene.camera.data.type=='ORTHO' else .047
+    scene.render.image_settings.color_mode='RGB'
     scene.render.filepath=str(path)
     bpy.ops.render.render(write_still=True)
 def add_bell(col,arm,scale):
@@ -346,7 +381,7 @@ def assignments(parts,a):
 
 def viewer(cam,arm,light,a):
     scene.render.image_settings.color_mode='RGB';scene.render.resolution_percentage=100
-    scene.render.filepath='//'+a.name+'·定妆.png';scene.cycles.samples=32
+    scene.render.filepath='//'+a.name+'·定妆.png';scene.cycles.samples=80
     frame(a,cam,'全身',21,1280,1680)
     bpy.context.view_layer.update()
     for col in light.objects:col.hide_set(True)
@@ -394,6 +429,9 @@ def build(idx):
     wardrobes=[collection(variants[k]+' · '+name) for k,name in enumerate(a.suits)]
     light=collection('景 · 影棚')
     arm,rest,labels,parents=armature(a,shared)
+    if hasattr(a,'lantern_bind'):
+        x,y,z=a.lantern_bind
+        arm['提灯掌心']=[float(x),float(z),float(y)]
     parts=[mesh(g,arm,labels,([shared]+wardrobes)[g.slot]) for g in a.parts]
     cam=studio(a,light)
     bell=add_bell(shared,arm,a.scale) if idx==0 else None
@@ -431,7 +469,18 @@ def build(idx):
     def place(fr,clip=0,frame_id=None):
         if captures:
             move,mats,shape=captures[clip]
-            pose(arm,rest,labels,parents,unity_frame(mats[fr]))
+            frame_pose=unity_frame(mats[fr])
+            # 在自然站姿收回小臂。伸手之前连续放开，触物段保持采样矩阵。
+            if clip==0:
+                relax=(1-ss(0,9,fr)+.46*ss(71,83,fr)) if idx==0 else (1-ss(27,53,fr)+.44*ss(180,212,fr))
+                if relax>0:
+                    for side,start in ((-1,8),(1,17)):
+                        for j,deg in [(start,2.73 if idx==0 else 4.62),(start+1,10.36),(start+2,-11.35)]:
+                            pt=frame_pose[j]@rest[j].translation
+                            turn=Matrix.Translation(pt)@Matrix.Rotation(radians(deg*side*relax),4,'Y')@Matrix.Translation(-pt)
+                            for child in range(j,start+3):frame_pose[child]=turn@frame_pose[child]
+                        if start==17:frame_pose[25]=frame_pose[19]
+            pose(arm,rest,labels,parents,frame_pose)
             for key,i in keys:
                 key.value=shape[fr,i]
                 if frame_id:key.keyframe_insert(data_path='value',frame=frame_id)
@@ -485,10 +534,11 @@ def build(idx):
             else:place(fr,clip)
         elif '交付' in args:scene.frame_set(22 if '动' in kind else 1)
         else:place(21 if '动' in kind else 0)
-        a.active_hand='动' in kind
+        a.active_hand='动' in kind;a.灯下=active==1
         bpy.context.view_layer.update()
         view=float(angle)
         # 文件编号沿用角色册入口，两位主角的手部近景取对指缝和提绳最清楚的方向。
+        if idx==1 and kind=='脸':view=-view
         if idx<2:
             view={'手17':47,'乙手25':-41,'动手17':32,'乙动手17':-19}.get(kind+angle,view)
         frame(a,cam,kind.replace('动','').replace('换','').lstrip(variants),view,int(w),int(h))
